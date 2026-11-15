@@ -20,7 +20,7 @@
 
 | 対象 | 役割 | 管理する関数・ファイル |
 | --- | --- | --- |
-| 設定ファイル | `home/.envrc`、`home/.zshrc`、`home/.config/` の設定をホームディレクトリで使えるようにします。 | [setup_common.sh](setup_common.sh): `setup_dotfiles`。 |
+| 設定ファイル | `home/.envrc`、`home/.zshrc`、`home/.config/` の設定をホームディレクトリで使えるようにします。既存の同名ファイルやディレクトリは `.local-backup.<日時>` として退避します。 | [setup_common.sh](setup_common.sh): `setup_dotfiles`。 |
 | Herdr設定 | tmuxと揃えた操作キーを設定します。 | [setup_common.sh](setup_common.sh): `setup_dotfiles`。設定は [`home/.config/herdr/config.toml`](../home/.config/herdr/config.toml)。 |
 | `home_ex` | プライベート設定や追加のセットアップを実行します。 | [setup.sh](setup.sh) が `~/home_ex/scripts/setup.sh` を呼び出します。 |
 

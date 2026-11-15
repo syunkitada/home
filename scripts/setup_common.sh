@@ -13,6 +13,40 @@ function setup_init() {
     mkdir -p ~/.local
 }
 
+function _backup_existing_path() {
+    local path="$1"
+    local timestamp
+    local backup
+    local suffix=1
+
+    timestamp=$(date +%Y%m%d%H%M%S)
+    backup=${path}.local-backup.${timestamp}
+    while [[ -e "$backup" || -L "$backup" ]]; do
+        backup=${path}.local-backup.${timestamp}.${suffix}
+        suffix=$((suffix + 1))
+    done
+
+    mv "$path" "$backup"
+    echo "Backed up: ${path} -> ${backup}"
+}
+
+function _link_managed_path() {
+    local src="$1"
+    local dst="$2"
+
+    if [[ -L "$dst" && -e "$dst" && "$dst" -ef "$src" ]]; then
+        echo "Unchanged: ${dst}"
+        return
+    fi
+
+    if [[ -e "$dst" || -L "$dst" ]]; then
+        _backup_existing_path "$dst"
+    fi
+
+    ln -s "$src" "$dst"
+    echo "Linked: ${dst} -> ${src}"
+}
+
 function setup_dotfiles() {
     # dotfiles 内のファイルのシンボリックリンクを ~/ に作成します
     # xdgconfig 内のファイルのシンボリックリンクを ~/.config に作成します
@@ -31,8 +65,7 @@ function setup_dotfiles() {
             echo "Linking ${file} to ${HOME}/${file}"
             src=${HOME_ROOT_DIR}/home/${file}
             dst=${HOME}/${file}
-            rm -f "$dst"
-            ln -s "$src" "$dst"
+            _link_managed_path "$src" "$dst"
         done
 
         for file in home/.config/*; do
@@ -46,28 +79,12 @@ function setup_dotfiles() {
                 for child in "$src"/*; do
                     child_name=${child##*/}
                     child_dst=${dst}/${child_name}
-                    if [[ -L "$child_dst" && -e "$child_dst" && "$child_dst" -ef "$child" ]]; then
-                        echo "Unchanged: ${child_dst}"
-                        continue
-                    fi
-                    if [[ -e "$child_dst" || -L "$child_dst" ]]; then
-                        backup=${child_dst}.local-backup.$(date +%Y%m%d%H%M%S)
-                        suffix=1
-                        while [[ -e "$backup" || -L "$backup" ]]; do
-                            backup=${child_dst}.local-backup.$(date +%Y%m%d%H%M%S).${suffix}
-                            suffix=$((suffix + 1))
-                        done
-                        mv "$child_dst" "$backup"
-                        echo "Backed up: ${child_dst} -> ${backup}"
-                    fi
-                    ln -s "$child" "$child_dst"
-                    echo "Linked: ${child_dst} -> ${child}"
+                    _link_managed_path "$child" "$child_dst"
                 done
                 continue
             fi
 
-            rm -f "$dst"
-            ln -s "$src" "$dst"
+            _link_managed_path "$src" "$dst"
         done
     )
 }
