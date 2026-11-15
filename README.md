@@ -4,10 +4,10 @@
 
 ## Index
 
-| Link | Description |
+| パス | 役割 |
 | --- | --- |
-| [archives/](archives/) | 旧設定や過去の環境用ファイルを保管しています。 |
-| [agents/](agents/README.md) | エージェントの設定と共通スキル、およびリンク配置スクリプトを管理します。 |
+| [_archives/](./_archives/) | 過去の環境で使っていた設定や資料を保管します。 |
+| [agents/](agents/README.md) | Codexなどのエージェント設定と共通スキルを管理します。`make`とは独立して、必要な設定だけ任意で配置します。 |
 | [docs/](docs/README.md) | OSのセットアップ手順や、このリポジトリ自体のドキュメントをまとめています。 |
 | [home/](home/README.md) | `$HOME` に配置する設定ファイル群です。 |
 | [knowledge/](knowledge/README.md) | 技術知識や運用ノウハウなどの資料をまとめています。 |
@@ -74,7 +74,7 @@ $ make check
 
 ## About home_ex directory
 
-home_ex ディレクトリをホームディレクトリに配置することで、homeの設定・ナレッジを拡張することができます。
+home_ex ディレクトリをホームディレクトリに配置することで、homeの設定を拡張することができます。
 
 この仕組みは、プライベート開発環境や会社用開発環境など複数の環境の設定を分けて管理できるようにするための仕組みです。
 
@@ -86,11 +86,6 @@ $ git clone <your external respository> ~/home_ex
 
 ```bash
 home_ex/
-  knowledge/
-    cmd/  <-- For managing docs of command line tools
-      *.md
-    ops/  <-- For managing docs of operations
-      *.md
   xdgconfig/
     confrc <-- The configuration files for overriding ./scripts/confrc
     zsh/  <-- The configuration files are loaded by zsh
@@ -98,3 +93,17 @@ home_ex/
     nvim/  <-- The configuration files are loaded by nvim
       *.vim
 ```
+
+## agents のセットアップ方針
+
+[`agents/`](agents/README.md) は、Codexなどのエージェント設定や共通スキルを管理します。会社で推奨される設定など、利用環境ごとに採用する内容が異なるため、`make`には組み込まず、`make`から `agents/setup.sh` は実行しません。
+
+必要に応じて、[`agents/setup.sh`](agents/setup.sh) で対象を選んで実行してください。
+
+| コマンド | 対象 |
+| --- | --- |
+| `./agents/setup.sh skills` | 共通スキルだけを配置します。Codex CLIのインストール・更新は行いません。 |
+| `./agents/setup.sh codex` | Codex CLIをインストール・更新し、Codex設定を配置します。 |
+| `./agents/setup.sh all` | Codex CLI、Codex設定、共通スキルをセットアップします。 |
+
+詳しい配置対象や設定方法は [agents/README.md](agents/README.md) を参照してください。
