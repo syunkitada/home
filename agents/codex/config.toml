@@ -10,6 +10,9 @@ plan_mode_reasoning_effort = "xhigh"
 command = "npx"
 args = ["@playwright/mcp@latest"]
 
+[mcp_servers.playwright.tools.browser_navigate]
+approval_mode = "approve"
+
 [mcp_servers.mybox-browser]
 command = "mymcpserve"
 args = ["browser", "--transport", "stdio"]
@@ -67,6 +70,15 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/mnt/c/Users/syunk/Desktop/github/autohotkey"]
+trust_level = "trusted"
+
+[projects."/mnt/c/users/syunk/desktop/github/autohotkey"]
+trust_level = "trusted"
+
+[projects."/mnt/c/Users/syunk/Desktop/github/mykeymap"]
+trust_level = "trusted"
+
+[projects."/mnt/c/users/syunk/desktop/github/mykeymap"]
 trust_level = "trusted"
 
 [tui]
