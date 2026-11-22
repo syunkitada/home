@@ -6,7 +6,7 @@
 
 | パス | 役割 |
 | --- | --- |
-| [SKILL.md](./SKILL.md) | Git の範囲確認、branch・worktree・履歴操作、外部操作、競合解消、破壊的操作の手順 |
+| [SKILL.md](./SKILL.md) | `AGENTS.md` の適用確認、branch・worktree・履歴操作、PR ガイドとテンプレート、タイトルと言語の規約、競合解消、破壊的操作の手順 |
 | [SPEC.md](./SPEC.md) | 操作の適用範囲、確認基準、参考資料、リポジトリ向けの調整をまとめた保守契約 |
 
 ## 利用例
