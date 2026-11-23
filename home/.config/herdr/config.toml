@@ -26,4 +26,7 @@ switch_tab = "prefix+1..9"
 # Session operations
 detach = "prefix+d"
 workspace_picker = "prefix+w"
+previous_workspace = "prefix+g"
+next_workspace = "prefix+f"
+goto = "prefix+alt+g"
 reload_config = "prefix+r"
