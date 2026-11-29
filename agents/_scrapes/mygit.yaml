@@ -21,3 +21,5 @@ repositories:
     revision: master
   - url: https://github.com/mitch-avis/agent-skills.git
     revision: main
+  - url: https://github.com/herdrdev/herdr.git
+    revision: master

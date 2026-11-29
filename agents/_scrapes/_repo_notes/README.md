@@ -19,5 +19,6 @@
 | [`khasky_awesome-agent-skills/`](./khasky_awesome-agent-skills/) | `khasky/awesome-agent-skills` の分析ノート |
 | [`lukk17_agent-standards/`](./lukk17_agent-standards/) | `Lukk17/agent-standards` の分析ノート |
 | [`mitch-avis_agent-skills/`](./mitch-avis_agent-skills/) | `mitch-avis/agent-skills` の分析ノート |
+| [`herdrdev_herdr/`](./herdrdev_herdr/) | `herdrdev/herdr` の Herdr CLI・agent automation 調査ノート |
 
 各レポジトリのディレクトリには `README.md` を置き、直接の子ファイルとその役割を記載します。ノートの追加・更新時は、調査日と対象コミットを必ず更新してください。

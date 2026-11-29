@@ -54,3 +54,8 @@ repositories:
   revision: main
   path: _repos/mitch-avis_agent-skills
   commit: ce7b8d00d2825ce4044ddf020c3bbe9bb10a662a
+- name: herdrdev_herdr
+  url: https://github.com/herdrdev/herdr.git
+  revision: master
+  path: _repos/herdrdev_herdr
+  commit: e8d7d9705a7a2c89cef4dd42079379f05685af87
