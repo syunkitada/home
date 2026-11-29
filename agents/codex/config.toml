@@ -6,6 +6,16 @@ sandbox_mode = "danger-full-access"
 approval_policy = "on-request"
 plan_mode_reasoning_effort = "xhigh"
 
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = [
+  "-y",
+  "chrome-devtools-mcp@latest",
+  "--browser-url=http://[::1]:9222"
+]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
 [mcp_servers.playwright]
 command = "npx"
 args = ["@playwright/mcp@latest"]
