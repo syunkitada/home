@@ -14,7 +14,7 @@
 
 ## `make` でセットアップされるもの
 
-ルートの `make` は既定の `all` ターゲットから `scripts/setup.sh` を実行します。実行順は、OS別基本パッケージ、Herdr、設定ファイルのリンク、環境変数の読み込み、ローカル環境、各開発ツール、`home_ex` の追加セットアップです。
+ルートの `make` は既定の `all` ターゲットから `scripts/setup.sh` を実行します。実行順は、OS別基本パッケージ、Herdr、設定ファイルのリンク、環境変数の読み込み、ローカル環境、各開発ツール、`home_ex` の追加セットアップです。Herdr が未導入の場合はインストールしますが、既に導入されているHerdrは更新しません。
 
 ### 設定・拡張
 
@@ -39,8 +39,8 @@
 | 開発支援 | watchexec | ファイル変更を検知して、指定したコマンドを再実行します。 | macOS: [setup_macos.sh](setup_macos.sh) `setup_dev_tools`。Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_dev_tools`。 |
 | ファイル検索 | fd | ファイル名を高速に検索します。 | macOS: [setup_macos.sh](setup_macos.sh) `setup_dev_tools`。Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_dev_tools`。 |
 | ファイル検索 | ripgrep | ファイルの内容を高速に検索します。 | macOS: [setup_macos.sh](setup_macos.sh) `setup_dev_tools`。Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_dev_tools`。 |
-| Python | pipx | Python製CLIを個別の仮想環境にインストールし、コマンドとして使えるようにします。 | macOS: [setup_macos.sh](setup_macos.sh) `setup_dev_tools`。Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_dev_tools`。Rocky Linux: [setup_rocky9.sh](setup_rocky9.sh) `setup_dev_tools`。 |
-| GitHub | gh | 端末からGitHubのリポジトリ、Issue、Pull Requestなどを操作します。 | macOS: [setup_macos.sh](setup_macos.sh) `setup_dev_tools`。Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_gh_cli`。Rocky Linux: [setup_rocky9.sh](setup_rocky9.sh) `setup_gh_cli`。 |
+| Python | pipx | Python製CLIを個別の仮想環境にインストールし、コマンドとして使えるようにします。 | macOS: [setup_macos.sh](setup_macos.sh) `setup_dev_tools`。 |
+| GitHub | gh | 端末からGitHubのリポジトリ、Issue、Pull Requestなどを操作します。 | macOS: [setup_macos.sh](setup_macos.sh) `setup_dev_tools`。Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_gh_cli`。Rocky Linux: [setup_rocky9.sh](setup_rocky9.sh) `setup_gh_cli` が GitHub Releases のRPMを取得して検証後にインストールします。 |
 | Python | Python 3 | Pythonスクリプトや開発ツールを実行します。 | LinuxのシステムPython: [setup_ubuntu24.sh](setup_ubuntu24.sh)、[setup_rocky9.sh](setup_rocky9.sh) `setup_dev_tools`。プロジェクトPython: [setup_common.sh](setup_common.sh) `setup_dev_python`。 |
 | Python | python3-venv | Pythonの仮想環境を作成する機能を提供します。 | Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_dev_tools`。 |
 | Python | python3-dev / python3-devel | Python拡張モジュールのビルドに使うヘッダーを提供します。 | Ubuntu: [setup_ubuntu24.sh](setup_ubuntu24.sh) `setup_dev_tools`。Rocky Linux: [setup_rocky9.sh](setup_rocky9.sh) `setup_dev_tools`。 |
