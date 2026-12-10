@@ -6,11 +6,8 @@ nnoremap gk k
 
 nnoremap <S-r> <C-r>
 
-" <C-w>は、ブラウザのシュートカットにバッティングするため、ウィンドウ操作を<C-z>でもできるようにする
-nnoremap <C-z>h <C-w>h
-nnoremap <C-z>j <C-w>j
-nnoremap <C-z>k <C-w>k
-nnoremap <C-z>l <C-w>l
+" <C-w>に加えて<C-z>もウィンドウ操作のプレフィックスとして使う
+nnoremap <C-z> <C-w>
 
 " forward-word
 " backward-word
