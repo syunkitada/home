@@ -1,6 +1,6 @@
 # prose-writing
 
-自然言語で人が読む文章・文書を、日本語を含む複数の言語と形式に合わせて作成・編集する skill です。Markdown文書や文書内のMermaid図のほか、技術・プロダクト説明、Wiki、Slack投稿を扱い、アプリケーションコードや設定の作成には使いません。
+人が読む文章・文書の作成、編集、翻訳、要約、推敲に使う skill です。日本語を含む複数の言語に対応し、Markdown文書や文書内のMermaid図、技術・プロダクト説明、Wiki、Slack投稿を扱います。アプリケーションコードや設定の作成は対象外です。
 
 実行入口は [SKILL.md](./SKILL.md)、設計根拠と保守契約は [SPEC.md](./SPEC.md) です。
 
@@ -17,6 +17,8 @@
 ~~~text
 $prose-writing write technical READMEの概要を素材に基づいて作成して
 $prose-writing edit slack この依頼文を相手が判断しやすい形に整えて
+$prose-writing translate markdown このREADMEを英語に翻訳して
+$prose-writing summarize wiki この議事録を決定事項と未決事項が分かるように要約して
 $prose-writing polish Markdownの見出しとリンクを確認しながら文章を推敲して
 $prose-writing mermaid この処理フローを文書に載せる図にして
 ~~~

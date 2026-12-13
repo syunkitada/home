@@ -6,9 +6,9 @@
 
 ```mermaid
 architecture-beta
-    group public_api(cloud)[公開API]
-    service api(server)[APIサーバー] in public_api
-    service database(database)[データベース]
+    group public_api(cloud)[Public API]
+    service api(server)[API Server] in public_api
+    service database(database)[Database]
 
     api:R --> L:database
 ```
@@ -18,6 +18,8 @@ architecture-beta
 - `in` でサービスをグループへ配置します。
 - エッジの `T`、`B`、`L`、`R` は接続位置、矢印は接続の向きを表します。
 - `junction` は一つの接続を複数へ分岐させる場合に使えます。
+
+日本語など非ASCII文字を含むラベルは、Mermaid v11.1.0では構文エラーになります。使う場合は対象ホストで描画を確認し、エラーになる環境では英数字と空白でラベルを書きます。
 
 ## アイコンと境界
 
