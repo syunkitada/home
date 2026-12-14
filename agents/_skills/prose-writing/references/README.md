@@ -7,7 +7,7 @@
 | パス | 役割 |
 | --- | --- |
 | [principles.md](./principles.md) | 読みやすさ、意味保持、情報源の扱いに関する共通原則 |
-| [formats/](./formats/README.md) | 技術、プロダクト、Wiki、Slack、Markdownの形式別ガイド |
+| [formats/](./formats/README.md) | 技術、プロダクト、障害速報・事後報告、Wiki、Slack、Markdownの形式別ガイド |
 | [diagrams/](./diagrams/README.md) | Mermaidなど図表の作成ガイド |
 | [languages/](./languages/README.md) | 日本語など言語固有の注意点 |
 | [review.md](./review.md) | 作成・編集後の自己点検項目 |

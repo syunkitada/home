@@ -1,6 +1,6 @@
 # prose-writing
 
-人が読む文章・文書の作成、編集、翻訳、要約、推敲に使う skill です。日本語を含む複数の言語に対応し、Markdown文書や文書内のMermaid図、技術・プロダクト説明、Wiki、Slack投稿を扱います。アプリケーションコードや設定の作成は対象外です。
+人が読む文章・文書の作成、編集、翻訳、要約、推敲に使う skill です。日本語を含む複数の言語に対応し、Markdown文書や文書内のMermaid図、技術・プロダクト説明、障害速報、事後の障害レポート、Wiki、Slack投稿を扱います。アプリケーションコードや設定の作成は対象外です。
 
 実行入口は [SKILL.md](./SKILL.md)、設計根拠と保守契約は [SPEC.md](./SPEC.md) です。
 
@@ -21,9 +21,13 @@ $prose-writing translate markdown このREADMEを英語に翻訳して
 $prose-writing summarize wiki この議事録を決定事項と未決事項が分かるように要約して
 $prose-writing polish Markdownの見出しとリンクを確認しながら文章を推敲して
 $prose-writing mermaid この処理フローを文書に載せる図にして
+$prose-writing write incident-notice 現在の影響と対応状況をSlack向けの速報にして
+$prose-writing write incident-report この障害の記録から、時系列、一次対応、恒久対応とタスクをまとめて
 ~~~
 
 形式や言語を指定しない場合は、依頼内容、素材、出力先から判断します。事実確認やリポジトリ内の文書変更を伴う場合は、必要に応じて別のskillと組み合わせます。
+
+障害の報告で `report` と指定すると、報告の目的に合わせて障害速報か事後の障害レポートを選びます。[報告形式の選び方と共通原則](./references/formats/report.md)
 
 ## 保守
 

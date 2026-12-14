@@ -1,6 +1,6 @@
 ---
 name: prose-writing
-description: 言語を問わず、人が読む文章・文書の作成、編集、翻訳、要約、推敲に使う。MarkdownのREADMEや手順書、文書内のMermaid図、技術・プロダクト説明、Wiki、Slack投稿などが対象。アプリケーションコード、設定、構造化データ、エージェント用指示の作成には使わない。
+description: 言語を問わず、人が読む文章・文書の作成、編集、翻訳、要約、推敲に使う。MarkdownのREADMEや手順書、文書内のMermaid図、技術・プロダクト説明、障害速報、事後の障害レポート、Wiki、Slack投稿などが対象。アプリケーションコード、設定、構造化データ、エージェント用指示の作成には使わない。
 ---
 
 # 文章作成・編集
@@ -14,6 +14,7 @@ description: 言語を問わず、人が読む文章・文書の作成、編集�
 - MarkdownのREADME、技術文書、手順書、社内ナレッジ
 - 文書内で説明に使うMermaid図の作成・編集
 - 技術説明、プロダクト・機能・仕様の説明
+- 障害速報、事後の障害レポート、障害の対応履歴とフォローアップの整理
 - Wiki、議事録、FAQ、判断記録
 - Slackなどの依頼、報告、相談、告知
 - 「読みやすく」「明確に」「自然な表現に」「AIっぽさを減らして」といった文章の改善
@@ -52,6 +53,7 @@ description: 言語を問わず、人が読む文章・文書の作成、編集�
 
 - 編集では対象文書と同種の関連文書を先に読む。
 - リポジトリの説明では、適用される指示、仕様、実装、設定、既存文書を確認する。名前やディレクトリ構成だけから挙動を推測しない。
+- 障害の報告では、[報告形式の選び方と共通原則](./references/formats/report.md)と、目的に合うガイドを読む。`report` とだけ指定された場合は、読者がその報告で何を判断するかに合わせて形式を選ぶ。障害速報は短い本文を基本とし、事後の障害レポートの時系列は表で示す。掲載先の書式や長さは、必要に応じて媒体別ガイドに合わせる。
 - 主メッセージを一文で示せない場合は、素材が足りているか確認する。
 - 既存の用語、トーン、言語慣例、文書テンプレート、Markdown方言を優先する。
 - 出力言語が日本語の場合は、[日本語固有の注意点](./references/languages/japanese.md)を確認し、翻訳時の用語・固有名詞の判断にも適用する。
@@ -74,6 +76,9 @@ description: 言語を問わず、人が読む文章・文書の作成、編集�
 
 - 技術説明、README、技術手順: [`references/formats/technical.md`](./references/formats/technical.md)
 - プロダクト説明: [`references/formats/product.md`](./references/formats/product.md)
+- 障害の報告形式の選び方（`report`）: [`references/formats/report.md`](./references/formats/report.md)
+- 障害速報（`incident-notice`）: [`references/formats/incident-notice.md`](./references/formats/incident-notice.md)
+- 事後の障害レポート（`incident-report`）: [`references/formats/incident-report.md`](./references/formats/incident-report.md)
 - Wiki、議事録、社内ナレッジ: [`references/formats/wiki.md`](./references/formats/wiki.md)
 - Slack: [`references/formats/slack.md`](./references/formats/slack.md)
 - 人向けMarkdown文書: [`references/formats/markdown.md`](./references/formats/markdown.md)
