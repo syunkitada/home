@@ -11,6 +11,7 @@
 | [report.md](./report.md) | 報告形式の選び方、根拠、時系列の扱い、フォローアップの共通原則 |
 | [incident-notice.md](./incident-notice.md) | 障害速報。現時点の影響、対応状況、次の更新 |
 | [incident-report.md](./incident-report.md) | 事後の障害レポート。影響、時系列、一次対応、恒久対応 |
-| [wiki.md](./wiki.md) | Confluence、Wiki、社内ナレッジ、議事録 |
+| [ticket.md](./ticket.md) | Jiraなどのチケット本文、作業チェックリスト、進捗・完了コメント |
+| [wiki.md](./wiki.md) | Confluence、Wiki、タスクの進捗表、社内ナレッジ、議事録 |
 | [slack.md](./slack.md) | Slackの依頼、報告、相談、告知 |
 | [markdown.md](./markdown.md) | README、手順書、技術文書など人向けMarkdown |
