@@ -98,6 +98,10 @@ Upstream Herdr skill は blocked UI を読んでから利用者へ尋ねるよ�
 
 Herdr の仕様や command 名は更新されるため、実行時は必ず利用する machine の `herdr --help` と該当 command group を確認する。調査時点で local / remote binary のバージョン、profile、remote server compatibility、remote zsh startup は未確認であり、skill で実行前に確認する。
 
+## 詳細手順の配置
+
+SKILL.md には共通の経路選択、workspace・pane の安全規則、承認境界を置き、選択後に使う実行手順は対応する `patterns/` 文書へ分ける。経路固有の手順を変更した場合は、その pattern 文書と patterns/README.md を同期する。
+
 ## 保守方針
 
 - `SKILL.md` の prefix guard、bootstrap exception、machine routing、approval / human-input boundary、shell routing、workspace lifecycle を変更した場合は、この SPEC、README、該当する pattern ファイルの説明も同期する。

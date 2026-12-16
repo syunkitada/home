@@ -57,3 +57,14 @@ sequenceDiagram
 - disconnect や再認証後はユーザーの判断を待ちます。再開が決まったら接続先と shell history の安全性を確認し、`hostname` / `pwd` を再確認してから remote command を再開します。安全を確認できない場合は新しい SSH shell pane を使います。
 - local Herdr command に `--machine` を付けません。Herdr が pane を制御し、project command は SSH session を通じて remote host 上で実行します。
 - shell pane の準備、`ai-` label の確認、Codex 内部 shell の制限は [`../SKILL.md`](../SKILL.md) に従います。
+
+## SSH remote shell の実行手順
+
+### SSH remote shell pattern: hostname を pane 名に含める
+
+- 確認済み hostname を含む `ai-<hostname>-<name>` を Codex tab / pane に、`ai-<hostname>-<name>-shell<M>` を作業 shell pane に使う。hostname を事前に確認できない場合は remote 作業用 pane を作る前に確認する。
+- ユーザーの指示または依頼に関連する docs / runbook が SSH 接続先と手順を示している場合に限り、その host への SSH session を確立する。指示がない場合や接続先が不明な場合は SSH を開始せず、ユーザーに確認する。
+- 指示された手順に従って local Herdr の shell pane から SSH session を確立する。SSH agent など秘密入力を要しない認証方法を使い、秘密情報を `ai-` pane に入力しない。
+- 接続後に `hostname` と `pwd` で remote host と cwd を照合する。project command は確認済み SSH session を通じて remote host 上だけで実行する。local machine 上で代わりに実行しない。
+- SSH 接続、認証、接続先照合に失敗したら停止し、host とエラー内容を報告してユーザーに続行方法の判断を求める。別 host / 認証方法を試したり、local shell に fallback したりしない。判断があるまで SSH に依存する作業を再開しない。
+- disconnect や再認証が発生した場合も、ユーザーへ報告して判断を待つ。再開が決まった場合は接続先と shell history の安全性を確認し、`hostname` / `pwd` を再確認する。安全性を確認できない場合は新しい SSH shell pane を使う。

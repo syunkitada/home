@@ -22,7 +22,7 @@
 - REFACTORはGREENを確認した後に行い、各変更の後でテストを再実行する。
 - テストは内部実装の呼び出しではなく、結果、状態、出力、エラーなどの外部から観測できる契約を優先する。
 - モックは、実装を直接使えない外部サービス、非決定的な依存、制御不能な副作用などに限定する。
-- 最も狭いテストから開始し、関連テスト、境界・統合経路、全体テストへ検証範囲を広げる。
+- 最も狭いテストから開始し、必要に応じて関連テスト、境界・統合経路、全体テストへ検証範囲を広げる。広い検証は、適用される規約または変更範囲・リスクに応じて選ぶ。
 - テストがすぐに通った場合は、既存挙動を誤って再記述していないか、変更前の不具合を捕捉できるか確認する。
 - 完了報告では、各サイクルのコマンドと結果、未検証の経路、実行できなかった確認を区別する。
 - 実装全体、完了前検証、Git操作は、それぞれ対応する skill と明示的な依頼へ分ける。
@@ -43,9 +43,9 @@
 
 | 参考資料 | リビジョン | 参照したパス | 取り入れた内容と調整 |
 | --- | --- | --- | --- |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/test-driven-development/SKILL.md` | テスト方法の発見、RED・GREEN・REFACTOR、バグ再現、結果ベースのアサーション、実装に近いテストダブル、単体・統合・E2Eの選択を採用。テスト規模の数値目標はプロジェクト差を避けるため採用しない |
-| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/test-driven-development/SKILL.md` | REDの正しい失敗確認、GREENの最小実装、GREEN後のREFACTOR、テスト後の全体スイート確認、テスト後実装を正当化しない方針を採用。純粋な文書・静的設定・生成物はローカルの適用範囲に合わせて除外 |
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `skills/engineering/implement/SKILL.md` | 型検査、対象テスト、全体テストを段階的に実行する考え方を採用。自動commitと自動reviewは、このリポジトリの明示依頼ルールに合わせて採用しない |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1)<br>[調査ノート](../../_scrapes/_repo_notes/addyosmani_agent-skills/README.md) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/test-driven-development/SKILL.md` | テスト方法の発見、RED・GREEN・REFACTOR、バグ再現、結果ベースのアサーション、実装に近いテストダブル、単体・統合・E2Eの選択を採用。テスト規模の数値目標はプロジェクト差を避けるため採用しない |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills)<br>[調査ノート](../../_scrapes/_repo_notes/obra_superpowers/README.md) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/test-driven-development/SKILL.md` | REDの正しい失敗確認、GREENの最小実装、GREEN後のREFACTOR、テスト後に必要なスイートを確認する方針を採用。全体スイートは規約や変更範囲・リスクに応じて実行し、純粋な文書・静的設定・生成物はローカルの適用範囲に合わせて除外 |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7)<br>[調査ノート](../../_scrapes/_repo_notes/mattpocock_skills/README.md) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `skills/engineering/implement/SKILL.md` | 型検査、対象テスト、全体テストを段階的に実行する考え方を採用。自動commitと自動reviewは、このリポジトリの明示依頼ルールに合わせて採用しない |
 
 ### リポジトリ内の参考資料
 

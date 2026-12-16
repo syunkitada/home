@@ -19,7 +19,7 @@
 - 現在の変更状態で新しい検証を実行し、過去の結果や変更した事実だけで成功を推測しない。
 - `AGENTS.md`、README、仕様、チケット、計画、実装、利用経路から対象範囲と完了条件を固定する。
 - `git status` と `git diff` で、ステージ済み、未ステージ、未追跡、生成物、意図しない変更を区別する。
-- プロジェクトの標準コマンドを発見し、最も狭い有効な検証から関連経路・全体検証へ広げる。
+- プロジェクトの標準コマンドを発見し、最も狭い有効な検証から関連経路へ広げる。全体検証は、適用される規約または変更範囲・リスクに応じて選ぶ。
 - コマンドの終了コードと出力を読み、確認できた主張、失敗、未確認事項を分ける。
 - テスト成功を、未実行経路、要件全体、境界条件の証明として過大解釈しない。
 - 文書・構成変更では、リンク、構文、Index、配置、ファイル一覧を検証対象にする。
@@ -43,9 +43,9 @@
 
 | 参考資料 | リビジョン | 参照したパス | 取り入れた内容と調整 |
 | --- | --- | --- | --- |
-| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/verification-before-completion/SKILL.md` | Evidence before claims、主張ごとの検証、完全なコマンド出力と終了コードの確認、古い結果や推測の排除を採用。絶対的な文言はローカルの証拠・未確認事項の報告契約へ調整 |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/incremental-implementation/SKILL.md` | 各実装単位でのテスト・検証、作業状態を壊さないこと、最終的な全体検証、スコープ規律を採用。各単位のcommitやfeature flagはこの skill の対象外として採用しない |
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7) | `c55ee46073ed923f86ce59a5eb3b6d895d1b7` | `skills/engineering/implement/SKILL.md` | 型検査、focused test、全体テストを段階的に確認する考え方を採用。自動commitと自動reviewはローカルの明示依頼ルールに合わせて分離 |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills)<br>[調査ノート](../../_scrapes/_repo_notes/obra_superpowers/README.md) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/verification-before-completion/SKILL.md` | Evidence before claims、主張ごとの検証、完全なコマンド出力と終了コードの確認、古い結果や推測の排除を採用。絶対的な文言はローカルの証拠・未確認事項の報告契約へ調整 |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1)<br>[調査ノート](../../_scrapes/_repo_notes/addyosmani_agent-skills/README.md) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/incremental-implementation/SKILL.md` | 各実装単位でのテスト・検証、作業状態を壊さないこと、最終検証、スコープ規律を採用。広い検証は規約や変更範囲・リスクに応じて選び、各単位のcommitやfeature flagはこの skill の対象外として採用しない |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7)<br>[調査ノート](../../_scrapes/_repo_notes/mattpocock_skills/README.md) | `c55ee46073ed923f86ce59a5eb3b6d895d1b7` | `skills/engineering/implement/SKILL.md` | 型検査、focused test、全体テストを段階的に確認する考え方を採用。自動commitと自動reviewはローカルの明示依頼ルールに合わせて分離 |
 
 ### リポジトリ内の参考資料
 
@@ -55,7 +55,7 @@
 | [skill directory guidelines](../AGENTS.md) | README、SKILL、SPECの役割と参考資料の管理 | 実行手順をSKILL、契約と出典をSPECへ分離する |
 | [implementation/SKILL.md](../implementation/SKILL.md) | 実装単位、受け入れ条件、完了前の差分・未確認事項確認 | 実装後にverificationを独立した完了ゲートとして使う |
 | [task-planning/SKILL.md](../task-planning/SKILL.md) | 受け入れ条件、検証方法、未解決事項、チェックポイント | 計画の受け入れ条件と検証方法を照合する |
-| [tdd/SKILL.md](../tdd/SKILL.md) | focused test、関連テスト、全体テスト、テスト不能時の代替検証 | 挙動変更の検証範囲と未確認経路の報告へ反映する |
+| [tdd/SKILL.md](../tdd/SKILL.md) | focused test、関連テスト、必要な広い検証、テスト不能時の代替検証 | 挙動変更の検証範囲と未確認経路の報告へ反映する |
 | [code-review/SKILL.md](../code-review/SKILL.md) | レビュー対象の固定、根拠、再現可能な検証、未確認事項 | レビューと完了検証の責務を分け、必要な場合に組み合わせる |
 | [git-workflow/SKILL.md](../git-workflow/SKILL.md) | Git操作と外部状態変更の安全な扱い | 検証からcommit、push、PRなどを分離する |
 

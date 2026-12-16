@@ -63,3 +63,13 @@ sequenceDiagram
 - profile の未登録・接続失敗、host / cwd の不一致、認証や秘密情報の要求があった場合は停止して状況を報告し、ユーザーの判断を待ちます。自動で SSH、別 profile、別 host に切り替えません。秘密情報を `ai-` pane に入力しません。
 - remote Codex agent を起動して作業を委ねる場合は [remote machine agent](./remote-machine-agent.md) を使います。local Herdr が SSH pane を制御する場合は [SSH remote shell](./ssh-remote-shell.md) を使います。
 - workspace と pane の準備、対象 ID の確認、shell command の送信・結果確認、承認・引き継ぎは [`../SKILL.md`](../SKILL.md) に従います。
+
+## Remote shell の詳細手順
+
+### remote machine shell pattern: local Codex が shell pane を直接使う
+
+- 対象 Herdr machine profile が事前登録済みであることを確認する。未登録や接続失敗の場合は作業を止め、状況を報告してユーザーの判断を待つ。profile を登録したり SSH に切り替えたりしない。
+- remote workspace に `ai-<hostname>-<name>` tab を用意する。root shell pane は `ai-<hostname>-<name>-shell1` とし、local Codex 用の remote Codex pane は作らない。workspace 作成直後の tab / root pane は、上記の初期命名例外を使ってそれぞれ別の label にする。
+- local Codex はすべての remote Herdr control command に `herdr --machine <profile>` を付け、remote workspace と pane ID を使う。project command は `herdr --machine <profile> pane run <shell-pane-id> "<command>"` で remote shell pane に送り、`pane wait-output` / `pane read` で結果を確認する。
+- project command の前に shell pane から `hostname` と `pwd` を確認し、依頼された remote machine と cwd に一致することを照合する。一致しない場合や認証・秘密情報を求められた場合は停止して報告し、ユーザーの判断を待つ。
+- local Codex の内部 shell は Herdr control command に限る。この pattern では remote Codex を起動せず、SSH session も作らない。

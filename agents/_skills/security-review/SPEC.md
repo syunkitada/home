@@ -43,8 +43,8 @@
 
 | 参考資料 | リビジョン | 参照したパス | 取り入れた内容と調整 |
 | --- | --- | --- | --- |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/security-and-hardening/SKILL.md`、`agents/security-auditor.md`、`references/security-checklist.md` | 脅威モデル先行、信頼境界、資産、STRIDE、入力・認証認可・秘密・SSRF・依存・LLMの観点を採用。ハードニングの実装や自動監査の実行はレビューの責務から分離 |
-| [getsentry/skills](https://github.com/getsentry/skills/tree/c2f99a5b04b4cd992ec3022d7c2c3e23e938d241) | `c2f99a5b04b4cd992ec3022d7c2c3e23e938d241` | `skills/security-review/SKILL.md` と `references/` | 報告対象と調査範囲の分離、データフロー調査、サーバー管理値と攻撃者入力の区別、フレームワーク保護の確認、高確信度のみの報告、要確認事項の分離を採用。言語別・製品別リファレンスの強制ロードは、変更内容に応じて選択するローカル方針へ調整 |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1)<br>[調査ノート](../../_scrapes/_repo_notes/addyosmani_agent-skills/README.md) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/security-and-hardening/SKILL.md`、`agents/security-auditor.md`、`references/security-checklist.md` | 脅威モデル先行、信頼境界、資産、STRIDE、入力・認証認可・秘密・SSRF・依存・LLMの観点を採用。ハードニングの実装や自動監査の実行はレビューの責務から分離 |
+| [getsentry/skills](https://github.com/getsentry/skills/tree/c2f99a5b04b4cd992ec3022d7c2c3e23e938d241)<br>[調査ノート](../../_scrapes/_repo_notes/getsentry_skills/README.md) | `c2f99a5b04b4cd992ec3022d7c2c3e23e938d241` | `skills/security-review/SKILL.md` と `references/` | 報告対象と調査範囲の分離、データフロー調査、サーバー管理値と攻撃者入力の区別、フレームワーク保護の確認、高確信度のみの報告、要確認事項の分離を採用。言語別・製品別リファレンスの強制ロードは、変更内容に応じて選択するローカル方針へ調整 |
 
 ### リポジトリ内の参考資料
 

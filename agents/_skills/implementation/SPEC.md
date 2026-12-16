@@ -18,7 +18,7 @@
 - 複数段階の作業や要件が曖昧な場合は、実装前に受け入れ条件と検証方法を計画へ分解する。
 - 複数ファイルの変更は、独立して検証できる最小の実装単位へ分け、各単位で検証する。
 - ファイルやディレクトリの構成を変更した場合は、関係する README、Index、相対リンクを同じ変更で同期する。
-- 挙動を変更する場合は、変更箇所に対応する focused test と関連回帰テストを実行し、ローカルで実行可能な全体テストが用意されていれば原則実行する。実行できない場合は理由と未実行範囲を記録する。必要に応じて TDD の RED、GREEN、REFACTOR を適用する。文書・静的設定だけの変更では構造確認を行う。
+- 挙動を変更する場合は、変更箇所に対応する focused test と関連回帰テストを実行する。全体テストなど広い検証は、適用される指示で必須の場合、または変更範囲・リスクに対して有効で安全に実行できる場合に行い、実行しない場合や実行できない場合は理由と未確認範囲を記録する。必要に応じて TDD の RED、GREEN、REFACTOR を適用する。文書・静的設定だけの変更では構造確認を行う。
 - 実装完了前に差分をセルフレビューし、指摘候補の根拠と変更との関係を確認する。妥当な指摘は範囲内で修正して検証・再レビューし、妥当でない指摘は根拠を確認して修正しない。判断できない指摘は推測で修正せず、未解決事項として報告する。
 - 完了を主張する前に、実行結果、差分、作業ツリー、未確認事項を確認する。
 - 実装依頼だけでは commit、push、branch、PR を作成しない。必要な Git 操作は明示的な依頼後に `git-workflow` へ分ける。
@@ -38,9 +38,9 @@
 
 | 参考資料 | リビジョン | 参照したパス | 取り入れた内容と調整 |
 | --- | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `skills/engineering/implement/SKILL.md` | spec・ticket起点、TDD、型検査、テスト、レビューの流れを採用。自動commitと自動reviewはこのリポジトリの明示依頼ルールに合わせて分離 |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/incremental-implementation/SKILL.md` | 小さな検証可能な単位、実装・テスト・検証の反復、スコープ規律を採用。各単位のcommitは必須にせずGit操作を分離 |
-| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/verification-before-completion/SKILL.md`、`skills/test-driven-development/SKILL.md` | 新しい検証結果を根拠に完了を報告する方針と、RED、GREEN、REFACTORを採用。厳格なTDDは文書・静的設定へ一律適用しない |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7)<br>[調査ノート](../../_scrapes/_repo_notes/mattpocock_skills/README.md) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `skills/engineering/implement/SKILL.md` | spec・ticket起点、TDD、型検査、テスト、レビューの流れを採用。自動commitと自動reviewはこのリポジトリの明示依頼ルールに合わせて分離 |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1)<br>[調査ノート](../../_scrapes/_repo_notes/addyosmani_agent-skills/README.md) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/incremental-implementation/SKILL.md` | 小さな検証可能な単位、実装・テスト・検証の反復、スコープ規律を採用。各単位のcommitは必須にせずGit操作を分離 |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills)<br>[調査ノート](../../_scrapes/_repo_notes/obra_superpowers/README.md) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/verification-before-completion/SKILL.md`、`skills/test-driven-development/SKILL.md` | 新しい検証結果を根拠に完了を報告する方針と、RED、GREEN、REFACTORを採用。厳格なTDDは文書・静的設定へ一律適用しない |
 
 ### リポジトリ内の参考資料
 

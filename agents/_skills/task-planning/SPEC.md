@@ -42,9 +42,9 @@
 
 | 参考資料 | リビジョン | 参照したパス | 取り入れた内容と調整 |
 | --- | --- | --- | --- |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/planning-and-task-breakdown/SKILL.md` | 読み取り専用の計画、依存順序、垂直スライス、タスクごとの受け入れ条件・検証、チェックポイント、未完了計画の上書き防止を採用。標準の `tasks/` への保存は、ユーザーの明示依頼がある場合に限定 |
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `skills/engineering/to-tickets/SKILL.md` | tracer-bullet型の垂直スライス、ブロッキング関係、広範囲リファクタリングの expand–contract を採用。外部トラッカーへの公開と承認フローは、このskillの計画境界から分離 |
-| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/writing-plans/SKILL.md` | 実装方針、対象ファイル、テスト、粒度、プレースホルダー検査、計画のセルフレビューを採用。頻繁なcommitや特定の実行サブスキルの強制は、ローカルの `git-workflow` と明示依頼の方針に合わせて採用しない |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/dc27a9c2e13721158157632de61b4106c6c2a2a1)<br>[調査ノート](../../_scrapes/_repo_notes/addyosmani_agent-skills/README.md) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/planning-and-task-breakdown/SKILL.md` | 読み取り専用の計画、依存順序、垂直スライス、タスクごとの受け入れ条件・検証、チェックポイント、未完了計画の上書き防止を採用。標準の `tasks/` への保存は、ユーザーの明示依頼がある場合に限定 |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/c55ee46073ed923f86ce59a5eb3b6d895095d1b7)<br>[調査ノート](../../_scrapes/_repo_notes/mattpocock_skills/README.md) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `skills/engineering/to-tickets/SKILL.md` | tracer-bullet型の垂直スライス、ブロッキング関係、広範囲リファクタリングの expand–contract を採用。外部トラッカーへの公開と承認フローは、このskillの計画境界から分離 |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills)<br>[調査ノート](../../_scrapes/_repo_notes/obra_superpowers/README.md) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/writing-plans/SKILL.md` | 実装方針、対象ファイル、テスト、粒度、プレースホルダー検査、計画のセルフレビューを採用。頻繁なcommitや特定の実行サブスキルの強制は、ローカルの `git-workflow` と明示依頼の方針に合わせて採用しない |
 
 ### リポジトリ内の参考資料
 

@@ -4,7 +4,7 @@
 
 ## 使い方
 
-基本作業は local-shell / remote-shell を対象に合わせて選びます。手順書に沿う作業と localhost 以外を対象にする作業は Herdr pane 経由で行います。SSH remote-shell はユーザーの指示または依頼に関連する docs / runbook に接続先と手順がある場合だけ使います。SSH の指示がなく、対象に対応する remote Herdr profile が設定済みなら、local Codex が shell pane を直接使う場合は remote-machine-shell、remote Codex agent に作業を依頼する場合は remote-machine-agent を使います。どの経路も確認できなければ、ユーザーに接続経路を確認します。接続に失敗した場合は状況を報告してユーザーの判断を待ちます。詳しくは [SKILL.md](./SKILL.md) を参照してください。パターン別の適用場面と図は [patterns/](./patterns/README.md)、設計上の決定、保守契約、外部仕様の参照先は [SPEC.md](./SPEC.md) を参照してください。
+基本作業は local-shell / remote-shell を対象に合わせて選びます。手順書に沿う作業と localhost 以外を対象にする作業は Herdr pane 経由で行います。SSH remote-shell はユーザーの指示または依頼に関連する docs / runbook に接続先と手順がある場合だけ使います。SSH の指示がなく、対象に対応する remote Herdr profile が設定済みなら、local Codex が shell pane を直接使う場合は remote-machine-shell、remote Codex agent に作業を依頼する場合は remote-machine-agent を使います。どの経路も確認できなければ、ユーザーに接続経路を確認します。接続に失敗した場合は状況を報告してユーザーの判断を待ちます。共通規則は [SKILL.md](./SKILL.md)、選んだ経路の詳しい実行手順は対応する pattern 文書を参照してください。パターン別の適用場面と図は [patterns/](./patterns/README.md)、設計上の決定、保守契約、外部仕様の参照先は [SPEC.md](./SPEC.md) を参照してください。
 
 ## Index
 
