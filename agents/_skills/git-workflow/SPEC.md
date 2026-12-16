@@ -22,10 +22,11 @@
 - staged・unstaged・未追跡の変更を分け、意図しない変更を操作対象へ含めない。
 - 各操作の直前に、操作対象に適用される `AGENTS.md` を確認して従う。対象パスや作業ディレクトリが変わった場合は適用範囲を確認し直す。
 - worktree の作成・削除では、既存の worktree、未コミット変更、未追跡ファイル、配置先の衝突を確認する。
+- worktree の作成をユーザーが明示的に依頼した場合は重ねて承認を求めず、実行に必要な情報を特定できない場合だけ確認する。
 - コミットタイトルと PR タイトルは英語にする。コミット本文と PR 説明は日本語を標準とし、適用される `AGENTS.md`、コントリビューションガイドなどが別の言語を指定する場合は従う。
 - PR 作成前に適用されるコントリビューションガイドと PR テンプレートを確認し、テンプレートがあればその構成と指示を使う。
 - PR 説明文は、目的・解決する課題・期待する挙動から始め、変更を意図や責務ごとにまとめて目的とのつながりを示す。コミット順やファイル順の羅列を避け、検証結果・影響・互換性・残課題は関連する範囲で確認済みの事実を記載する。テンプレートは維持する。
-- ユーザーが既存 PR の head branch への push を明示的に依頼した場合は、push 成功後に最新の base..head 差分と検証結果を PR タイトル・説明文へ反映し、必要に応じて PR 全体を説明する文章として更新する。コミットごとの追記で変更一覧にしない。テンプレートと言語規約を保ち、確認できた事実だけを記載する。
+- ユーザーが既存 PR の head branch への push を明示的に依頼した場合は、push 成功後に最新の base..head 差分と検証結果をタイトル・説明文と照合し、古さや不足を報告する。タイトル・説明文の更新は、その更新も明示的に依頼された場合だけ行う。更新時は PR 全体を説明し、コミットごとの変更一覧にせず、テンプレートと言語規約を保って確認できた事実だけを記載する。
 - merge conflict は `ours`・`theirs` の機械的な採用を避け、両側の意図と hunk ごとの整合性を確認する。
 - 破壊的な操作や履歴書き換えは、対象、影響、復旧方法を確認せずに実行しない。
 - 操作完了時は、変更ファイル、branch、commit、worktree、検証結果、外部操作、未確認事項を報告する。
@@ -40,12 +41,12 @@
 
 ## 参考資料と採用内容
 
-| 参考資料 | リビジョン | 参照したパス | 取り入れた内容 |
-| --- | --- | --- | --- |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/dc27a9c2e13721158157632de61b4106c6c2a2a1/skills/git-workflow-and-versioning/SKILL.md) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/git-workflow-and-versioning/SKILL.md` | commit を保存点、branch を隔離領域、history を記録として扱う考え方、atomic commit、worktree、release の確認観点 |
-| [mattpocock/skills](https://github.com/mattpocock/skills/blob/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/docs/engineering/resolving-merge-conflicts.md) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `docs/engineering/resolving-merge-conflicts.md` | 競合をテキストの問題だけとして扱わず、commit・PR・issue の意図を確認し、hunk ごとに検証する考え方 |
-| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/using-git-worktrees/SKILL.md`、`skills/finishing-a-development-branch/SKILL.md` | linked worktree の検出、作業分離、project-local worktree の安全確認、merge・PR・cleanup の扱い |
-| [getsentry/skills](https://github.com/getsentry/skills/tree/c2f99a5b04b4cd992ec3022d7c2c3e23e938d241/skills) | `c2f99a5b04b4cd992ec3022d7c2c3e23e938d241` | `skills/create-branch/SKILL.md`、`skills/commit/SKILL.md` | base branch の解決、branch 名の衝突確認、staged diff と検証を確認してから commit する考え方 |
+| 参考資料 | リビジョン | 参照したパス | 調査ノート | 取り入れた内容 |
+| --- | --- | --- | --- | --- |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/dc27a9c2e13721158157632de61b4106c6c2a2a1/skills/git-workflow-and-versioning/SKILL.md) | `dc27a9c2e13721158157632de61b4106c6c2a2a1` | `skills/git-workflow-and-versioning/SKILL.md` | [調査ノート](../../_scrapes/_repo_notes/addyosmani_agent-skills/README.md) | commit を保存点、branch を隔離領域、history を記録として扱う考え方、atomic commit、worktree、release の確認観点 |
+| [mattpocock/skills](https://github.com/mattpocock/skills/blob/c55ee46073ed923f86ce59a5eb3b6d895095d1b7/docs/engineering/resolving-merge-conflicts.md) | `c55ee46073ed923f86ce59a5eb3b6d895095d1b7` | `docs/engineering/resolving-merge-conflicts.md` | [調査ノート](../../_scrapes/_repo_notes/mattpocock_skills/README.md) | 競合をテキストの問題だけとして扱わず、commit・PR・issue の意図を確認し、hunk ごとに検証する考え方 |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/5bf4e78011075bcfc0dc295f0724994cd123ee71/skills) | `5bf4e78011075bcfc0dc295f0724994cd123ee71` | `skills/using-git-worktrees/SKILL.md`、`skills/finishing-a-development-branch/SKILL.md` | [調査ノート](../../_scrapes/_repo_notes/obra_superpowers/README.md) | linked worktree の検出、作業分離、project-local worktree の安全確認、merge・PR・cleanup の扱い |
+| [getsentry/skills](https://github.com/getsentry/skills/tree/c2f99a5b04b4cd992ec3022d7c2c3e23e938d241/skills) | `c2f99a5b04b4cd992ec3022d7c2c3e23e938d241` | `skills/create-branch/SKILL.md`、`skills/commit/SKILL.md` | [調査ノート](../../_scrapes/_repo_notes/getsentry_skills/README.md) | base branch の解決、branch 名の衝突確認、staged diff と検証を確認してから commit する考え方 |
 
 ## このリポジトリ向けの調整
 
@@ -54,7 +55,7 @@
 - `reset --hard`、`clean`、force push、未 merge branch の強制削除、未確認の worktree cleanup を自動化せず、対象・影響・復旧方法を確認する。
 - staged・unstaged・未追跡の変更を分けて扱い、PR や release の比較元は解決した SHA として記録する。
 - 各 Git 操作の直前に適用範囲内の `AGENTS.md` を確認し、PR ではコントリビューションガイドとテンプレートも反映する。タイトルは英語、メッセージ本文は日本語を標準にする。
-- 既存 PR の head branch への明示的な push 後は、PR のタイトル・説明文を最新差分と検証結果に照らして確認し、コミット単位の変更一覧ではなく PR 全体の目的と効果を伝える内容へ必要に応じて同期する。
+- 既存 PR の head branch への明示的な push 後は、PR のタイトル・説明文を最新差分と検証結果に照らして確認する。古さや不足は報告し、タイトル・説明文自体の更新は、その更新も明示的に依頼された場合だけ行う。更新時はコミット単位の変更一覧ではなく、PR 全体の目的と効果を伝える。
 - worktree は project-local 配置の ignore を確認しつつ、ユーザーが明示したリポジトリ外の配置先を ignore の有無だけで拒否しない。
 - release の version、tag、changelog、成果物の確認は、対象プロジェクトがその運用を採用している場合だけ行う。
 
