@@ -1,6 +1,6 @@
 # Herdr workflow
 
-ローカル Herdr を窓口にして local / remote の作業を行う skill です。local shell 作業には `ai-local-<name>` / `ai-local-<name>-shell<M>`、remote 作業には確認済み hostname を含む `ai-<hostname>-<name>` / `ai-<hostname>-<name>-shell<M>` の pane 名を使います。`<name>` は role 名、作業名、目的などの短い識別子です。remote label の `<hostname>` には実際に確認した hostname を入れます。対話型 Codex は `codex --no-daemon` で起動し、最初の prompt で担当 shell pane を指定します。workspace は独立して完了・レビュー・再開できる作業単位ごとに作り、同じ作業の agent は別 tab に置きます。作業 shell は local shell、SSH 接続した remote host、登録済み Herdr machine を通じて利用する remote host の pattern に分け、実行先と操作経路を明確にします。
+ローカル Herdr を窓口にして local / remote の作業を行う skill です。Herdr を明示されていなくても、shell command を必要とする作業で使います。shell を必要としない説明・相談だけの依頼には使いません。local shell 作業には `ai-local-<name>` / `ai-local-<name>-shell<M>`、remote 作業には確認済み hostname を含む `ai-<hostname>-<name>` / `ai-<hostname>-<name>-shell<M>` の pane 名を使います。`<name>` は role 名、作業名、目的などの短い識別子です。remote label の `<hostname>` には実際に確認した hostname を入れます。対話型 Codex は `codex --no-daemon` で起動し、最初の prompt で担当 shell pane を指定します。workspace は独立して完了・レビュー・再開できる作業単位ごとに作り、同じ作業の agent は別 tab に置きます。作業 shell は local shell、SSH 接続した remote host、登録済み Herdr machine を通じて利用する remote host の pattern に分け、実行先と操作経路を明確にします。
 
 ## 使い方
 

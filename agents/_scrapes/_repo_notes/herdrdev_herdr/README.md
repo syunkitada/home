@@ -29,6 +29,10 @@
 | [`src/app/api/workspaces.rs`](../../_repos/herdrdev_herdr/src/app/api/workspaces.rs)、[`src/cli/workspace_bindings.rs`](../../_repos/herdrdev_herdr/src/cli/workspace_bindings.rs)、[`src/cli/tab_bindings.rs`](../../_repos/herdrdev_herdr/src/cli/tab_bindings.rs)、[`src/cli/pane.rs`](../../_repos/herdrdev_herdr/src/cli/pane.rs) | 新規 workspace/tab/pane の作成・label 指定の範囲 |
 | [`src/api/schema/workspaces.rs`](../../_repos/herdrdev_herdr/src/api/schema/workspaces.rs)、[`src/api/schema/tabs.rs`](../../_repos/herdrdev_herdr/src/api/schema/tabs.rs)、[`src/api/schema/panes.rs`](../../_repos/herdrdev_herdr/src/api/schema/panes.rs)、[`src/cli.rs`](../../_repos/herdrdev_herdr/src/cli.rs) | list response が返す metadata と JSON 出力形式 |
 
+## 追加確認
+
+2026-12-16 に同じ固定 commit の CLI reference と Herdr skill を再確認した。machine profile には profile ID、label、SSH target、remote session、enabled state が含まれるため、ローカル workflow では ID、label、enabled state だけを選別に使う。pane の分割方向を決める `pane layout` response には同じ tab の複数 pane の情報が含まれるため、確認済み `ai-` pane の `rect.width` と `rect.height` だけを抽出して使う。upstream skill は Herdr の明示指定を起動条件とするが、この repository では shell command を必要とする作業全般へ適用する方針を採る。
+
 ## 採用した内容
 
 - workspace、tab、pane は配置を管理し、pane command は通常の terminal process を操作する。recognized agent の prompt と状態は agent command で扱う。

@@ -1,6 +1,6 @@
 ---
 name: herdr-workflow
-description: Use local-shell, SSH remote-shell, or a pre-registered Herdr machine shell for most work, choosing by target and route. Start SSH only when the user or relevant instructions direct it; use a remote Herdr agent when remote Codex work is needed.
+description: Use local-shell, SSH remote-shell, or a pre-registered Herdr machine shell for tasks that need shell commands, even when the user does not mention Herdr. Do not use for discussion-only requests that need no shell. Choose by target and route; start SSH only when the user or relevant instructions direct it, and use a remote Herdr agent when remote Codex work is needed.
 ---
 
 # Herdr workflow
@@ -95,8 +95,11 @@ Codex が既存の tab または pane を操作する前に、対象 pane 自身
 - workspace: workspace ID と label
 - tab: tab ID、workspace ID、label
 - pane: pane ID、workspace ID、tab ID、label
+- Herdr machine profile: profile ID、label、enabled state
 
-Herdr の workspace / tab / pane 一覧には、focus、件数、cwd、agent 状態、session 情報、tokens など許可項目以外の metadata も含まれ得る。生の一覧出力を Codex に表示・読ませず、`jq` や Python などで許可した fields だけに絞ってから確認する。絞り込みができない場合は一覧を読まずに止め、利用者に対象を特定してもらう。一覧 metadata は `ai-` 対象を選別するためだけに使い、非 `ai-` pane の内容・状態を調べたり、その pane を報告対象として取り上げたりしない。label は許可対象の判定と表示用であり、ID の代わりに使わない。Herdr CLI 自体は `ai-` prefix を強制しないため、各操作前の確認を省略しない。
+Herdr の workspace / tab / pane 一覧には、focus、件数、cwd、agent 状態、session 情報、tokens など許可項目以外の metadata も含まれ得る。machine profile の一覧には SSH target や remote session なども含まれ得る。生の一覧出力を Codex に表示・読ませず、`jq` や Python などで許可した fields だけに絞ってから確認する。絞り込みができない場合は一覧を読まずに止め、利用者に対象を特定してもらう。一覧 metadata は `ai-` 対象や接続先 profile を選別するためだけに使い、非 `ai-` pane の内容・状態を調べたり、その pane を報告対象として取り上げたりしない。label は許可対象の判定と表示用であり、ID の代わりに使わない。Herdr CLI 自体は `ai-` prefix を強制しないため、各操作前の確認を省略しない。
+
+pane の分割方向を選ぶために `herdr pane layout --pane <pane-id>` を使う場合は、所属 tab と pane の label が `ai-` で始まることを確認してから実行する。layout response には同じ tab の複数 pane の情報が含まれるため、生の JSON を Codex に表示・読ませず、`jq` や Python などで対象 pane ID に一致する `rect.width` と `rect.height` だけを抽出する。ほかの pane の ID・寸法、focus 情報などは読まない。対象 pane の寸法だけに絞れない場合は layout を読まず、利用者に分割方向を確認する。
 
 ### 新規作成時だけの初期命名
 
@@ -154,7 +157,7 @@ Herdr を操作する前に、現在の agent が Herdr pane 内にいて `HERDR
 - この環境から Herdr TUI 自体を起動・attach するときは、その起動 command に限り `unset HERDR_ENV` を実行する。設定を残すと Herdr の nested 起動と誤認されることがある。Herdr pane 内で control command を使うときは `HERDR_ENV` を解除しない。
 - 新規 agent / shell pane の environment には `HERDR_ENV=1` を渡す。zsh 全体の設定はこの workflow から変更しない。
 
-remote machine は利用者が指定した profile を使う。指定がなければ `herdr machine list` から候補を確認し、接続先を一意に判断できないときは利用者に選んでもらう。saved profile の接続状態は `herdr machine status <profile> --json` で確認する。remote command の API forwarding には両端の対応と稼働中かつ互換性のある remote server が必要である。失敗時に local へ誤 routing せず、状態を報告する。
+remote machine は利用者が指定した profile を使う。指定がなければ `herdr machine list --json` から profile ID、label、enabled state だけを抽出して候補を確認し、接続先を一意に判断できないときは利用者に選んでもらう。必要な項目だけに絞れない場合は一覧を読まず、profile の指定を利用者に求める。saved profile の接続状態は `herdr machine status <profile> --json` で確認する。remote command の API forwarding には両端の対応と稼働中かつ互換性のある remote server が必要である。失敗時に local へ誤 routing せず、状態を報告する。
 
 ### 2. remote machine 上の workspace を選ぶ
 
@@ -184,7 +187,7 @@ remote machine は利用者が指定した profile を使う。指定がなけ�
 
 remote command の形は `herdr --machine <profile> ...` とする。local target では prefix を省略する。新しい workspace は task label と確認済み remote cwd を指定して作り、作成応答の JSON から ID を得る。
 
-split 前に対象 pane の layout を確認し、幅が広ければ `right`、狭い・縦長なら `down` を選ぶ。次の例は `right` を使う場合である。
+split 前に、上記の `ai-` 対象確認と layout 情報の絞り込みを行ったうえで対象 pane の寸法を確認し、幅が広ければ `right`、狭い・縦長なら `down` を選ぶ。layout 情報を安全に絞り込めない場合は利用者に分割方向を確認する。次の例は `right` を使う場合である。
 
 ```bash
 herdr --machine <profile> workspace create \

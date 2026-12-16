@@ -6,6 +6,8 @@
 
 local Herdr の `ai-<any>` / `ai-<any>-shell<M>` pane で local machine 上の作業、SSH 接続後の remote shell 作業を行う経路、登録済み remote machine profile を通じて local Codex が remote Herdr の shell pane を直接使う経路、および remote Herdr 上の Codex agent / shell pane を連携させる経路に適用する。Herdr を使わない agent orchestration には適用しない。
 
+この skill は、Herdr の明示指定がなくても shell command を必要とする作業で使う。shell を使わない説明・相談だけの依頼には適用しない。これは「ユーザーが Herdr を明示した場合だけ使う」とする upstream skill より広い、この repository 固有の運用方針である。
+
 ## 公開契約
 
 | 項目 | 契約 |
@@ -17,6 +19,7 @@ local Herdr の `ai-<any>` / `ai-<any>-shell<M>` pane で local machine 上の�
 | 接続経路 | local shell は `ai-local-<name>`、SSH remote shell と remote machine shell / agent は確認済み hostname を含む `ai-<hostname>-<name>` を使う。remote Herdr の操作には登録済み `--machine <profile>` を付ける |
 | 経路選択 | 手順書に沿う作業と localhost 以外を対象にする作業では Herdr を使う。SSH remote-shell はユーザーまたは依頼に関連する docs / runbook が SSH 接続先と手順を示す場合だけ開始する。登録済み remote machine profile を使う場合は、local Codex が shell を直接使うか remote Codex agent に作業を委ねるかで pattern を選ぶ。失敗時は報告してユーザーの判断を待ち、別 host / 経路へ自動 fallback しない |
 | 操作対象 | `ai-` tab と pane のみ。両方の label を確認し、machine / Herdr ID で対象を特定する。非 `ai-` pane は一覧選別に必要な ID・label・所属関係以外を参照・操作しない |
+| profile 選択 | machine profile の一覧では ID、label、enabled state だけを確認し、SSH target と remote session は参照しない。必要項目だけを抽出できなければ利用者に profile を指定してもらう |
 | 初期命名 | Codex による rename は、作成レスポンスの ID を使う新規 tab / pane の即時 rename に限り、作成直後の一度だけ `ai-` 前の対象操作を許可する。remote machine shell は tab を `ai-<hostname>-<name>`、root shell pane を `ai-<hostname>-<name>-shell1` にする。既存対象の rename は利用者が UI で行う |
 | workspace | 一つの独立して完了・レビュー・再開できる作業単位ごとに一つ、Herdr server ごとに管理する。同じ work unit の agent は同じ workspace の別 tab に置き、再開時は machine と workspace ID、目的、repository / cwd、状態を確認して再利用する |
 | 承認 | 明確に依頼範囲内で低影響の通常 approval は local Codex が扱い、privileged / credential / destructive / ambiguous な要求は人へ escalation する |
@@ -36,6 +39,7 @@ local Herdr の `ai-<any>` / `ai-<any>-shell<M>` pane で local machine 上の�
 - tab / pane の表示名は machine や workspace をまたいで再利用できる。Herdr の live agent name は server 内で一意なため、workspace ID を含む別名を使う。
 - local Herdr 経路では Herdr target は local machine の workspace / tab / pane ID で特定する。SSH shell の場合は接続先で確認した remote hostname を tab / pane label に含める。
 - workspace / tab / pane の一覧で確認できるのは、それぞれの ID と label、tab の workspace ID、pane の workspace ID と tab ID に限る。一覧には focus、件数、cwd、agent 状態、session 情報、tokens なども含まれ得るため、生の一覧出力は読まず、`jq` や Python などで許可 fields に絞ってから確認する。絞れない場合は一覧を読まず利用者へ引き継ぐ。非 `ai-` pane は除外対象として扱い、それ以上の内容・状態参照、報告、操作をしない。
+- pane の分割方向を決めるための `pane layout --pane <pane-id>` は、所属 tab と pane の label が `ai-` であることを確認してから使う。response には同じ tab の複数 pane の情報が含まれるため、生の JSON を Codex に表示・読ませず、対象 pane IDに一致する `rect.width` と `rect.height` だけを抽出する。ほかの pane の ID・寸法、focus 情報は読まない。対象 pane の寸法だけに絞れない場合は利用者に分割方向を確認する。
 
 ### workspace と agent の配置
 
@@ -85,10 +89,10 @@ Upstream Herdr skill は blocked UI を読んでから利用者へ尋ねるよ�
 
 | 参照資料 | 固定 commit | 参照した内容と採用 |
 | --- | --- | --- |
-| [herdrdev/herdr: `skills/herdr/SKILL.md`](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/skills/herdr/SKILL.md)<br>[調査ノート](../../_scrapes/_repo_notes/herdrdev_herdr/README.md) | `e8d7d9705a7a2c89cef4dd42079379f05685af87` | `HERDR_ENV` の要件、machine forwarding、ID に基づく操作、agent / pane command の選び分け、blocked / timeout 後の再確認を採用。 |
+| [herdrdev/herdr: `skills/herdr/SKILL.md`](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/skills/herdr/SKILL.md)<br>[調査ノート](../../_scrapes/_repo_notes/herdrdev_herdr/README.md) | `e8d7d9705a7a2c89cef4dd42079379f05685af87` | `HERDR_ENV` の要件、machine forwarding、ID に基づく操作、agent / pane command の選び分け、blocked / timeout 後の再確認を採用。起動条件は本 repository の shell 作業方針に合わせて明示指定不要へ広げた。 |
 | [Agent automation](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/agent-automation.mdx) | 同上 | workspace/tab/pane と agent の責務、shell pane での通常 command、agent lifecycle の違いを採用。 |
 | [Connecting machines](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/connecting-machines.mdx) | 同上 | saved machine profile と remote server を使うこと、認証や remote server setup を勝手に行わないことを採用。 |
-| [CLI reference](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/cli-reference.mdx) | 同上 | ID を作成応答から取得すること、command syntax を installed binary で確認すること、pane label の初期設定に関する制約を確認。list response の余分な metadata を許可 fields に絞る。 |
+| [CLI reference](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/cli-reference.mdx)<br>[Pane schema](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/src/api/schema/panes.rs) | 同上 | ID を作成応答から取得すること、command syntax と `pane layout` を installed binary で確認すること、pane label の初期設定に関する制約を確認。workspace / tab / pane の list response と machine profile は必要 fields に絞り、layout は対象 pane の `rect.width` / `rect.height` だけを読む。 |
 | [Concepts](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/concepts.mdx) | 同上 | workspace / tab / pane / agent / session の概念と pane の永続性を採用。 |
 | [local herdr.zsh](../../../home/.config/zsh/herdr.zsh) | 作業ツリーの dotfiles | `HERDR_ENV=1` の設定理由と Herdr TUI 起動前の `unset HERDR_ENV` に関する利用者固有の運用を反映。 |
 
