@@ -20,8 +20,10 @@ local Herdr の `ai-<any>` / `ai-<any>-shell<M>` pane で local machine 上の�
 | 経路選択 | 手順書に沿う作業と localhost 以外を対象にする作業では Herdr を使う。SSH remote-shell はユーザーまたは依頼に関連する docs / runbook が SSH 接続先と手順を示す場合だけ開始する。登録済み remote machine profile を使う場合は、local Codex が shell を直接使うか remote Codex agent に作業を委ねるかで pattern を選ぶ。失敗時は報告してユーザーの判断を待ち、別 host / 経路へ自動 fallback しない |
 | 操作対象 | `ai-` tab と pane のみ。両方の label を確認し、machine / Herdr ID で対象を特定する。非 `ai-` pane は一覧選別に必要な ID・label・所属関係以外を参照・操作しない |
 | profile 選択 | machine profile の一覧では ID、label、enabled state だけを確認し、SSH target と remote session は参照しない。必要項目だけを抽出できなければ利用者に profile を指定してもらう |
-| 初期命名 | Codex による rename は、作成レスポンスの ID を使う新規 tab / pane の即時 rename に限り、作成直後の一度だけ `ai-` 前の対象操作を許可する。remote machine shell は tab を `ai-<hostname>-<name>`、root shell pane を `ai-<hostname>-<name>-shell1` にする。既存対象の rename は利用者が UI で行う |
+| workspace / pane 準備 | すべての pattern で local Codex が対象 server 上の適切な workspace / tab / pane を再利用する。安全に再利用できるものがなければ task 名から決めて作成し、配置や命名だけを理由にユーザーを待たない |
+| 初期命名 | Codex による rename は、作成レスポンスの ID を使う新規 tab / pane に限る。hostname 未検証の remote task は `ai-remote-bootstrap-<name>` から始め、host / cwd 確認後に各 pattern の最終名へ rename する。既存対象は rename しない |
 | workspace | 一つの独立して完了・レビュー・再開できる作業単位ごとに一つ、Herdr server ごとに管理する。同じ work unit の agent は同じ workspace の別 tab に置き、再開時は machine と workspace ID、目的、repository / cwd、状態を確認して再利用する |
+| 作業開始 | それぞれの pattern が定める Herdr server で workspace・pane を準備し、hostname / cwd の照合後に依頼済み作業を開始する。認証、対象不一致、cwd 不明、競合など実質的な停止条件だけをユーザーに確認する |
 | 承認 | 明確に依頼範囲内で低影響の通常 approval は local Codex が扱い、privileged / credential / destructive / ambiguous な要求は人へ escalation する |
 | 対話入力 | 利用者は `ai-` pane に非秘密の入力を直接行える。秘密情報は `ai-` pane に入力せず、必要な場合は停止して利用者へ引き継ぐ。秘密を `ai-` pane に入力せず継続できる方法がなければ workflow を止める |
 | 終了時 | workspace / pane / server を自動 close / stop せず、利用者の確認と再開のために残す |
@@ -39,12 +41,13 @@ local Herdr の `ai-<any>` / `ai-<any>-shell<M>` pane で local machine 上の�
 - tab / pane の表示名は machine や workspace をまたいで再利用できる。Herdr の live agent name は server 内で一意なため、workspace ID を含む別名を使う。
 - local Herdr 経路では Herdr target は local machine の workspace / tab / pane ID で特定する。SSH shell の場合は接続先で確認した remote hostname を tab / pane label に含める。
 - workspace / tab / pane の一覧で確認できるのは、それぞれの ID と label、tab の workspace ID、pane の workspace ID と tab ID に限る。一覧には focus、件数、cwd、agent 状態、session 情報、tokens なども含まれ得るため、生の一覧出力は読まず、`jq` や Python などで許可 fields に絞ってから確認する。絞れない場合は一覧を読まず利用者へ引き継ぐ。非 `ai-` pane は除外対象として扱い、それ以上の内容・状態参照、報告、操作をしない。
-- pane の分割方向を決めるための `pane layout --pane <pane-id>` は、所属 tab と pane の label が `ai-` であることを確認してから使う。response には同じ tab の複数 pane の情報が含まれるため、生の JSON を Codex に表示・読ませず、対象 pane IDに一致する `rect.width` と `rect.height` だけを抽出する。ほかの pane の ID・寸法、focus 情報は読まない。対象 pane の寸法だけに絞れない場合は利用者に分割方向を確認する。
+- pane の分割方向を決めるための `pane layout --pane <pane-id>` は、所属 tab と pane の label が `ai-` であることを確認してから使う。response には同じ tab の複数 pane の情報が含まれるため、生の JSON を Codex に表示・読ませず、対象 pane IDに一致する `rect.width` と `rect.height` だけを抽出する。ほかの pane の ID・寸法、focus 情報は読まない。対象 pane の寸法だけに絞れない場合は既定で `down` を使う。
 
 ### workspace と agent の配置
 
 - 一つの workspace は、独立して完了・レビュー・再開できる成果目標一つに割り当てる。たとえば一つの不具合対応の調査・修正・レビューは同じ workspace にまとめる。手順、フェーズ、agent、shell pane ごとには分けない。main / implementer / reviewer は同じ成果目標に取り組むなら同じ workspace の別 tab に置く。
 - 別々に完了・レビューできる独立した依頼には、それぞれ新しい workspace を作る。同じ依頼を再開するときは machine + workspace ID、目的、repository / cwd、現在の状態を照合する。workspace label は task の短い説明であり、label の類似だけを再利用の根拠にしない。
+- すべての shell task で local Codex が選択した pattern の Herdr server 上に workspace / pane を自律的に準備または再利用する。既存 workspace を同一作業・repository・cwd と照合できなければ、依頼内容から短い label を決めて作成する。workspace / pane の作成や命名だけを理由にユーザーへ確認しない。
 - workspace ID は Herdr server ごとに管理する。local shell / SSH shell 経路は SSH host 上に Herdr workspace を作らず、local Herdr の workspace を使う。remote Herdr 経路では指定した remote server に workspace を作る。一つの論理的な作業単位が local と remote の両経路を使う場合、それぞれの server に対応する workspace を持つ。
 - Herdr workspace は filesystem / Git checkout を分離しない。別 workspace の並行作業で変更範囲が重なる場合は直列化するか、利用者と合意して worktree を分ける。
 - 対話型 Codex は必ず `codex --no-daemon` で起動する。Herdr の `agent start --kind codex` では `--` より後ろに `--no-daemon` を渡し、remote Herdr の場合も同様にする。
@@ -55,7 +58,7 @@ local Herdr の `ai-<any>` / `ai-<any>-shell<M>` pane で local machine 上の�
 ### local shell、SSH remote shell、remote machine shell
 
 - local-shell と remote-shell を基本作業の主な経路とし、作業対象に合わせて選ぶ。手順書に沿う作業ではその shell command を Herdr pane から実行する。local 上で完了する調査・編集・build・test は local-shell を使う。localhost 以外の対象では適切な Herdr pane 経由で作業する。
-- SSH remote shell pattern はユーザーの指示、または依頼に関連する docs / runbook が接続先と SSH 手順を示している場合だけ使う。明示がなければ SSH を始めない。
+- SSH remote shell pattern はユーザーの指示、または依頼に関連する docs / runbook が接続先と SSH 手順を示している場合だけ使う。明示がなければ SSH を始めない。明示があれば local Codex 自身が local Herdr workspace / tab / root shell pane を自動で準備または再利用し、pane から指示された SSH 接続を行う。接続先と cwd を確認した後に依頼済みの作業を開始する。SSH 経路では remote Herdr workspace や remote Codex agent を作らない。
 - SSH 接続、認証、接続先照合に失敗したら remote 作業を止め、失敗した host と内容を報告して続行方法をユーザーに判断してもらう。判断があるまで再試行や fallback を行わない。
 - local shell pattern は `ai-local-<name>` tab / Codex pane と `ai-local-<name>-shell<M>` pane を使い、SSH 接続を開始せず local shell だけで作業する。例は `ai-local-main` / `ai-local-main-shell1`。
 - SSH remote shell pattern は確認済み hostname を含む `ai-<hostname>-<name>` tab / Codex pane と `ai-<hostname>-<name>-shell<M>` pane を使う。project command は確認済み SSH session を通じて remote host 上だけで実行する。local Herdr は pane の制御を担当する。

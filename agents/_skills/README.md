@@ -14,7 +14,7 @@
 | [`verification/`](./verification/README.md) | 完了前に要件、検証結果、差分を確認する skill |
 | [`code-review/`](./code-review/README.md) | 変更差分をレビューし、仕様と根拠に基づいて不具合や回帰を報告するスキル |
 | [`git-workflow/`](./git-workflow/README.md) | ブランチ、コミット、PR、競合解消などの Git 操作を安全に進める skill |
-| [`herdr-workflow/`](./herdr-workflow/README.md) | 任意の識別子を使った ai- / shell pane で、local・SSH・remote Herdr の作業を行う skill |
+| [`herdr-workflow/`](./herdr-workflow/README.md) | pattern に合う Herdr workspace・pane を再利用または作成し、local・SSH・remote 作業を始める skill |
 | [`security-review/`](./security-review/README.md) | 入力、認証・認可、秘密情報、外部サービスなどを専門的に確認する skill |
 | [`prose-writing/`](./prose-writing/README.md) | MarkdownやMermaid図、技術・プロダクト説明、障害速報・事後報告、チケット、Wiki、Slackなど、人が読む文章を多言語で作成・編集する skill |
 | [`session-retrospective/`](./session-retrospective/README.md) | セッションを振り返り、skill・設定・文書・ツール利用の改善候補を提案する skill |

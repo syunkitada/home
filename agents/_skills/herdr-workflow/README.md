@@ -1,10 +1,10 @@
 # Herdr workflow
 
-ローカル Herdr を窓口にして local / remote の作業を行う skill です。Herdr を明示されていなくても、shell command を必要とする作業で使います。shell を必要としない説明・相談だけの依頼には使いません。local shell 作業には `ai-local-<name>` / `ai-local-<name>-shell<M>`、remote 作業には確認済み hostname を含む `ai-<hostname>-<name>` / `ai-<hostname>-<name>-shell<M>` の pane 名を使います。`<name>` は role 名、作業名、目的などの短い識別子です。remote label の `<hostname>` には実際に確認した hostname を入れます。対話型 Codex は `codex --no-daemon` で起動し、最初の prompt で担当 shell pane を指定します。workspace は独立して完了・レビュー・再開できる作業単位ごとに作り、同じ作業の agent は別 tab に置きます。作業 shell は local shell、SSH 接続した remote host、登録済み Herdr machine を通じて利用する remote host の pattern に分け、実行先と操作経路を明確にします。
+ローカル Herdr を窓口にして local / remote の作業を行う skill です。Herdr を明示されていなくても、shell command を必要とする作業で使います。shell を必要としない説明・相談だけの依頼には使いません。どの pattern でも local Codex が作業単位に合う Herdr workspace・tab・pane を再利用し、なければ作成してから始めます。pane の名前や配置を選ぶためにユーザーの UI 操作を待ちません。local shell 作業には `ai-local-<name>` / `ai-local-<name>-shell<M>`、remote 作業には確認済み hostname を含む `ai-<hostname>-<name>` / `ai-<hostname>-<name>-shell<M>` の pane 名を使います。`<name>` は role 名、作業名、目的などの短い識別子です。remote label の `<hostname>` には実際に確認した hostname を入れます。登録済み machine profile を使う remote Herdr pattern では、その remote Herdr server 上に workspace と pane を用意します。作業 shell は local shell、SSH 接続した remote host、登録済み Herdr machine を通じて利用する remote host の pattern に分け、実行先と操作経路を明確にします。
 
 ## 使い方
 
-基本作業は local-shell / remote-shell を対象に合わせて選びます。手順書に沿う作業と localhost 以外を対象にする作業は Herdr pane 経由で行います。SSH remote-shell はユーザーの指示または依頼に関連する docs / runbook に接続先と手順がある場合だけ使います。SSH の指示がなく、対象に対応する remote Herdr profile が設定済みなら、local Codex が shell pane を直接使う場合は remote-machine-shell、remote Codex agent に作業を依頼する場合は remote-machine-agent を使います。どの経路も確認できなければ、ユーザーに接続経路を確認します。接続に失敗した場合は状況を報告してユーザーの判断を待ちます。共通規則は [SKILL.md](./SKILL.md)、選んだ経路の詳しい実行手順は対応する pattern 文書を参照してください。パターン別の適用場面と図は [patterns/](./patterns/README.md)、設計上の決定、保守契約、外部仕様の参照先は [SPEC.md](./SPEC.md) を参照してください。
+基本作業は対象に合わせて経路を選びます。SSH remote-shell はユーザーの指示または依頼に関連する docs / runbook に接続先と手順がある場合だけ使います。登録済み remote Herdr profile を使う場合は、作業内容に応じて remote-machine-shell / remote-machine-agent を選びます。選んだ pattern の Herdr server で安全に再利用できる workspace / pane がなければ local Codex が作成し、対象 host / cwd を確認後に依頼された作業を始めます。経路や対象 repository / cwd が特定できない場合は必要な情報を確認します。接続に失敗した場合は状況を報告してユーザーの判断を待ちます。共通規則は [SKILL.md](./SKILL.md)、選んだ経路の詳しい実行手順は対応する pattern 文書を参照してください。パターン別の適用場面と図は [patterns/](./patterns/README.md)、設計上の決定、保守契約、外部仕様の参照先は [SPEC.md](./SPEC.md) を参照してください。
 
 ## Index
 

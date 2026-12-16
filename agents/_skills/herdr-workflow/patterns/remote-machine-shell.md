@@ -58,7 +58,9 @@ sequenceDiagram
 
 - 対象の Herdr machine profile が事前登録済みであることを確認します。新しい profile を勝手に登録したり、未登録時に SSH へ切り替えたりしません。
 - `herdr --machine <profile>` を使って remote Herdr の workspace、tab、pane を操作します。使用前に現行 CLI binary の help を確認します。
+- local Codex は依頼された task に合う remote workspace / tab / shell pane を自動で再利用または作成します。安全に再利用できる対象がなければ profile が示す remote Herdr に新規 workspace と task tab / root shell pane を作り、名前や配置の選択をユーザーに求めません。
 - remote Herdr 内に `ai-<hostname>-<name>` tab と `ai-<hostname>-<name>-shell<M>` pane を使います。hostname は対象 machine の実 hostname にし、`hostname` と `pwd` で project command 実行前に対象を照合します。
+- 新しい対象の hostname が未検証なら、作成応答の ID を使って tab / root pane を `ai-remote-bootstrap-<name>` にし、`hostname` / `pwd` を確認後に final label へ rename します。既存 pane は rename しません。
 - remote Herdr の shell pane に project command を送り、同じ pane の output から実行状態と結果を確認します。local Codex の内部 shell は Herdr control command に限ります。
 - profile の未登録・接続失敗、host / cwd の不一致、認証や秘密情報の要求があった場合は停止して状況を報告し、ユーザーの判断を待ちます。自動で SSH、別 profile、別 host に切り替えません。秘密情報を `ai-` pane に入力しません。
 - remote Codex agent を起動して作業を委ねる場合は [remote machine agent](./remote-machine-agent.md) を使います。local Herdr が SSH pane を制御する場合は [SSH remote shell](./ssh-remote-shell.md) を使います。
@@ -69,7 +71,18 @@ sequenceDiagram
 ### remote machine shell pattern: local Codex が shell pane を直接使う
 
 - 対象 Herdr machine profile が事前登録済みであることを確認する。未登録や接続失敗の場合は作業を止め、状況を報告してユーザーの判断を待つ。profile を登録したり SSH に切り替えたりしない。
+- 同じ task・repository・remote cwd の workspace / pane が安全に再利用できなければ、profile が指す remote Herdr に task workspace / tab / root shell pane を作る。作成確認や配置選択のためにユーザーを待たない。
 - remote workspace に `ai-<hostname>-<name>` tab を用意する。root shell pane は `ai-<hostname>-<name>-shell1` とし、local Codex 用の remote Codex pane は作らない。workspace 作成直後の tab / root pane は、上記の初期命名例外を使ってそれぞれ別の label にする。
+- hostname 未検証の新しい task では root pane と tab を `ai-remote-bootstrap-<name>` にして `hostname` / `pwd` を確認し、host / cwd が一致した後に tab を `ai-<hostname>-<name>`、pane を `ai-<hostname>-<name>-shell1` に rename する。同じ workspace に新規 tab を足す場合も新しい tab / root pane だけを命名し、既存 pane は rename しない。
+- workspace / tab の作成形式は次のとおり。`<remote-cwd>` は user / docs で確認できる remote path を使う。workspace が既にあり tab / pane だけがない場合は `workspace create` ではなく `tab create --workspace <workspace-id> ...` を使う。作成 command は `--no-focus` を付ける。
+
+  ```bash
+  herdr --machine <profile> workspace create --cwd <remote-cwd> --label <task-label> --env HERDR_ENV=1 --no-focus
+  herdr --machine <profile> tab rename <returned-tab-id> ai-remote-bootstrap-<name>
+  herdr --machine <profile> pane rename <returned-root-pane-id> ai-remote-bootstrap-<name>
+  ```
+
+  既存 workspace に tab を追加するときは `herdr --machine <profile> tab create --workspace <workspace-id> --label ai-remote-bootstrap-<name> --cwd <remote-cwd> --env HERDR_ENV=1 --no-focus` を使い、返された root pane ID をすぐ `ai-remote-bootstrap-<name>` に rename します。
 - local Codex はすべての remote Herdr control command に `herdr --machine <profile>` を付け、remote workspace と pane ID を使う。project command は `herdr --machine <profile> pane run <shell-pane-id> "<command>"` で remote shell pane に送り、`pane wait-output` / `pane read` で結果を確認する。
 - project command の前に shell pane から `hostname` と `pwd` を確認し、依頼された remote machine と cwd に一致することを照合する。一致しない場合や認証・秘密情報を求められた場合は停止して報告し、ユーザーの判断を待つ。
 - local Codex の内部 shell は Herdr control command に限る。この pattern では remote Codex を起動せず、SSH session も作らない。

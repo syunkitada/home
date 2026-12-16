@@ -45,13 +45,15 @@ sequenceDiagram
 
 - 小さく明確な作業範囲を一つの agent で扱えるときに選びます。
 - `ai-hostname-main` と `ai-hostname-main-shell1` は同じ remote workspace に置きます。起動、初回 prompt、shell pane の確認は [`../SKILL.md`](../SKILL.md) に従います。
+- local Codex は登録済み profile が指す remote Herdr 上で、依頼に合う workspace / tab / Codex pane / shell pane を自動で再利用または作成します。安全に再利用できる workspace がなければ task label と確認済み remote cwd で新しく作り、作成や pane 名・分割方向のためにユーザーを待ちません。
+- workspace と cwd を確認したら remote Codex を起動し、初回 routing check で hostname / cwd と idle 状態が確認でき次第、追加のユーザー確認を挟まず依頼済み task prompt を送ります。
 - sudo、秘密情報、曖昧な判断が必要になった場合は作業を止め、local Codex 経由で利用者へ引き継ぎます。
 
 ## 起動と指揮の詳細手順
 
 ### remote machine agent pattern: agent tab と shell pane を用意する
 
-各 Codex agent は専用 tab を一つ使い、tab の root pane で起動する。remote hostname は pane を作る前に確認する。確認できない場合は利用者に尋ねる。命名は次の通り。
+各 Codex agent は専用 tab を一つ使い、tab の root pane で起動する。remote hostname が未検証でも利用者に尋ねて UI 準備を待たず、新しい task workspace または task tab の root pane を bootstrap pane として使って確認する。命名は次の通り。
 
 | 用途 | label |
 | --- | --- |
@@ -61,11 +63,13 @@ sequenceDiagram
 
 一つの tab に Codex pane は一つだけ置き、Codex pane label は tab label と同じにする。pane 名には接続先で確認した hostname を含め、hostname の後ろに role、作業名、目的などの識別子を置く。shell pane は同じ名前に `-shell<M>` を付け、agent ごとに `shell1`, `shell2`, ... と採番する。Herdr machine profile 名ではなく、実際の remote hostname を使う。main agent は主に計画・統合・レビュー、追加 agent は実装などの担当を持つが、その役割を必ず label に含める必要はない。
 
-新規 workspace を作る場合は、workspace 作成レスポンスから workspace / tab / pane ID を取得し、上記の初期命名例外を使って最初の tab と root pane を命名する。既存 workspace に追加する tab は選んだ識別子で `--label ai-<any>` を指定し、返された root pane も同じ `ai-<any>` に rename する。各 agent pane から shell pane を split し、返された ID で `ai-<any>-shell<M>` に rename する。作成・split は `--no-focus` を使い、利用者の focus を維持する。
+同じ作業・repository・remote cwd と確認できる workspace / agent は再利用する。適切な workspace がなければ task label と remote cwd で作成し、workspace・tab・pane の選択をユーザーに求めない。新規 workspace を作る場合は、workspace 作成レスポンスから workspace / tab / pane ID を取得し、上記の初期命名例外を使って最初の tab と root pane を命名する。既存 workspace に追加する tab は選んだ識別子で `--label ai-<any>` を指定し、返された root pane も同じ `ai-<any>` に rename する。各 agent pane から shell pane を split し、返された ID で `ai-<any>-shell<M>` に rename する。作成・split は `--no-focus` を使い、利用者の focus を維持する。
 
 remote command の形は `herdr --machine <profile> ...` とする。local target では prefix を省略する。新しい workspace は task label と確認済み remote cwd を指定して作り、作成応答の JSON から ID を得る。
 
-split 前に、上記の `ai-` 対象確認と layout 情報の絞り込みを行ったうえで対象 pane の寸法を確認し、幅が広ければ `right`、狭い・縦長なら `down` を選ぶ。layout 情報を安全に絞り込めない場合は利用者に分割方向を確認する。次の例は `right` を使う場合である。
+remote hostname が未検証の新規 task workspace / tab では、作成した root pane を `ai-remote-bootstrap-<name>` としてから `hostname` / `pwd` を確認する。host / cwd が一致したら今回作った tab / pane を `ai-<hostname>-main` に rename し、その後 shell pane を split して Codex を起動する。既存 pane はこの手順で rename しない。
+
+split 前に、上記の `ai-` 対象確認と layout 情報の絞り込みを行ったうえで対象 pane の寸法を確認し、幅が広ければ `right`、狭い・縦長なら `down` を選ぶ。寸法を安全に取得できない場合は既定で `down` を使い、配置選択のためにユーザーを待たない。次の例は `right` を使う場合である。
 
 ```bash
 herdr --machine <profile> workspace create \
@@ -90,7 +94,7 @@ herdr --machine <profile> agent prompt <live-agent-name> \
 
 Herdr の `agent start` に渡す live agent name は tab label と別の値である。live name は server 内で一意な短い名前を付け、返却 ID も記録する。たとえば tab label が `ai-buildhost-main` でも live name は workspace ID と role を使った `ai-w7-main` にできる。最大 32 文字などの現行制約を `herdr agent` help で確認する。
 
-Codex は既存の ai tab / pane だけを再利用する。同じ作業単位の workspace ID と用途を確認できず、作業中の pane と競合する場合は既存 agent を乗っ取らず、利用者へ確認する。`agent start` は Herdr が認識できる idle な shell pane に対して行い、起動後に Herdr の agent 状態を確認してから prompt を送る。起動が `agent_not_ready` で返った場合は `agent read` などで状態を調べ、idle になる前に prompt を送らない。
+Codex は既存の ai tab / pane だけを再利用する。同じ作業の agent が実行中なら二重起動せず状態確認を続ける。別の進行中作業が同じ checkout を変更し得る場合は作業を直列化するか、必要な判断をユーザーに確認する。安全に再利用できる pane がないときは新しい tab / pane を作る。`agent start` は Herdr が認識できる idle な pane に対して行い、起動後に Herdr の agent 状態を確認してから prompt を送る。起動が `agent_not_ready` で返った場合は `agent read` などで状態を調べ、idle になる前に prompt を送らない。
 
 ### remote agent を指揮する
 
