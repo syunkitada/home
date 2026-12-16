@@ -1,0 +1,65 @@
+# Remote machine shell での単独作業
+
+## 適用場面
+
+対象 machine が Herdr machine profile として事前登録されており、local Codex が remote Herdr の shell pane を直接使って作業する pattern です。local Codex が `herdr --machine <profile>` で remote Herdr を操作し、project command はその remote Herdr が管理する shell pane で実行します。この pattern では SSH session も remote Codex agent も起動しません。SSH remote shell は指示された SSH 手順で接続する経路であり、この pattern は登録済み Herdr machine profile を通じて remote machine に接続する点が異なります。
+
+図と pane label の `<hostname>` は接続先で確認した実際の hostname に置き換えます。remote Herdr の workspace 内に `ai-<hostname>-<name>` tab と `ai-<hostname>-<name>-shell<M>` pane を用意します。tab label は作業を識別し、shell pane label は実行先を識別します。local Codex 用の remote agent pane は作りません。
+
+## 流れ
+
+```mermaid
+sequenceDiagram
+    actor Human as 利用者
+    participant Codex as Local Codex
+    participant CLI as Herdr CLI (--machine profile)
+    participant Herdr as Remote Herdr
+    participant Shell as ai-hostname-task-shell1
+    participant Host as 登録済み remote machine
+
+    Human->>Codex: remote task、対象 host、登録済み profile を指定
+    Codex->>CLI: profile と現行 CLI help を確認
+    CLI->>Herdr: --machine profile で remote Herdr に接続
+    Herdr-->>CLI: 対象 machine と Herdr server の情報
+    Codex->>CLI: workspace / tab / remote shell pane を確認・準備
+    CLI->>Herdr: ai-hostname-task tab と shell pane を用意
+    Herdr->>Shell: remote shell を開始
+
+    Codex->>CLI: hostname / pwd の確認 command
+    CLI->>Herdr: pane run
+    Herdr->>Shell: 確認 command を実行
+    Shell->>Host: remote machine 上で確認
+    Host-->>Shell: hostname、cwd、output
+    Shell-->>Herdr: pane output
+    Herdr-->>CLI: pane 状態と output
+    CLI-->>Codex: 接続先と cwd の確認結果
+    Note over Codex,Host: 指定した machine と hostname / cwd の一致を確認してから作業
+
+    loop remote 作業と結果確認
+        Codex->>CLI: project command を shell pane に送信
+        CLI->>Herdr: pane run
+        Herdr->>Shell: remote machine 上で command を実行
+        Shell->>Host: project command
+        Host-->>Shell: output または入力待ち
+        Shell-->>Herdr: pane output
+        Herdr-->>CLI: pane 状態と output
+        CLI-->>Codex: command 状態と結果
+    end
+
+    opt profile / 接続の失敗、host 不一致、秘密情報の要求
+        Codex-->>Human: 作業を止め、状況と必要な判断を報告
+        Note over Codex,Host: SSH へ切り替えず、ユーザーの判断を待つ
+    end
+
+    Codex-->>Human: remote 作業の結果と残作業を報告
+```
+
+## 運用
+
+- 対象の Herdr machine profile が事前登録済みであることを確認します。新しい profile を勝手に登録したり、未登録時に SSH へ切り替えたりしません。
+- `herdr --machine <profile>` を使って remote Herdr の workspace、tab、pane を操作します。使用前に現行 CLI binary の help を確認します。
+- remote Herdr 内に `ai-<hostname>-<name>` tab と `ai-<hostname>-<name>-shell<M>` pane を使います。hostname は対象 machine の実 hostname にし、`hostname` と `pwd` で project command 実行前に対象を照合します。
+- remote Herdr の shell pane に project command を送り、同じ pane の output から実行状態と結果を確認します。local Codex の内部 shell は Herdr control command に限ります。
+- profile の未登録・接続失敗、host / cwd の不一致、認証や秘密情報の要求があった場合は停止して状況を報告し、ユーザーの判断を待ちます。自動で SSH、別 profile、別 host に切り替えません。秘密情報を `ai-` pane に入力しません。
+- remote Codex agent を起動して作業を委ねる場合は [remote machine agent](./remote-machine-agent.md) を使います。local Herdr が SSH pane を制御する場合は [SSH remote shell](./ssh-remote-shell.md) を使います。
+- workspace と pane の準備、対象 ID の確認、shell command の送信・結果確認、承認・引き継ぎは [`../SKILL.md`](../SKILL.md) に従います。
