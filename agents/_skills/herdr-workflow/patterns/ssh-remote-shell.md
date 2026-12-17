@@ -80,12 +80,12 @@ sequenceDiagram
 - ローカル Codex は local Herdr server を使うため `--machine` を付けない。Herdr の現行 help を確認してから、既存の適合 workspace / pane を探す。依頼された SSH 作業に合うものがなければ、ユーザーに作成を求めず次のどちらかを実行する。
 
   ```bash
-  herdr workspace create --cwd <local-cwd> --label <task-label> --env HERDR_ENV=1 --no-focus
+  herdr workspace create --cwd <local-cwd> --label <task-label> --no-focus
   herdr tab rename <returned-tab-id> ai-remote-bootstrap-<name>
   herdr pane rename <returned-root-pane-id> ai-remote-bootstrap-<name>
   ```
 
-  `<local-cwd>` はローカル Herdr shell の現在の cwd、`<task-label>` と `<name>` は依頼内容から決めます。ここに remote cwd を指定しません。同じ作業の workspace があって tab / pane だけがない場合は `tab create --workspace <workspace-id> --label ai-remote-bootstrap-<name> --cwd <local-cwd> --env HERDR_ENV=1 --no-focus` を使い、返された root pane ID をすぐ `ai-remote-bootstrap-<name>` に rename する。作成応答の ID を使い、作成 command には `--no-focus` を指定して現在の focus を保つ。
+  `<local-cwd>` はローカル Herdr shell の現在の cwd、`<task-label>` と `<name>` は依頼内容から決めます。ここに remote cwd を指定しません。同じ作業の workspace があって tab / pane だけがない場合は `tab create --workspace <workspace-id> --label ai-remote-bootstrap-<name> --cwd <local-cwd> --no-focus` を使い、返された root pane ID をすぐ `ai-remote-bootstrap-<name>` に rename する。作成応答の ID を使い、作成 command には `--no-focus` を指定して現在の focus を保つ。
 - 作成した pane は実 hostname を確認する前に `ai-` label にしてから操作する。指示された SSH 接続だけを始め、秘密入力をせず接続できた場合に限り、まず `hostname` を指定 host と照合する。一致した場合だけ指定された remote cwd へ移動して `pwd` を照合する。両方一致したら、新規 tab を `ai-<hostname>-<name>`、root pane を `ai-<hostname>-<name>-shell1` に rename する。既存 pane は rename しない。
 - ユーザーの指示または依頼に関連する docs / runbook が SSH 接続先と手順を示している場合に限り、その host への SSH session を確立する。指示がない場合や接続先が不明な場合は SSH を開始せず、ユーザーに確認する。
 - 指示された手順に従って local Herdr の shell pane から SSH session を確立する。SSH agent など秘密入力を要しない認証方法を使い、秘密情報を `ai-` pane に入力しない。

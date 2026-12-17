@@ -73,11 +73,11 @@ split 前に、上記の `ai-` 対象確認と layout 情報の絞り込みを�
 
 ```bash
 herdr --machine <profile> workspace create \
-  --cwd <remote-cwd> --label <task-label> --env HERDR_ENV=1 --no-focus
+  --cwd <remote-cwd> --label <task-label> --no-focus
 herdr --machine <profile> tab rename <returned-tab-id> ai-<any>
 herdr --machine <profile> pane rename <returned-pane-id> ai-<any>
 herdr --machine <profile> pane split <agent-pane-id> \
-  --direction right --cwd <remote-cwd> --env HERDR_ENV=1 --no-focus
+  --direction right --cwd <remote-cwd> --no-focus
 herdr --machine <profile> pane rename <returned-shell-pane-id> ai-<any>-shell1
 herdr --machine <profile> agent start <live-agent-name> \
   --kind codex --pane <agent-pane-id> -- --no-daemon
@@ -90,7 +90,7 @@ herdr --machine <profile> agent prompt <live-agent-name> \
 
 上記の `<...>` は、対象 machine の実際の profile / path / ID / prompt に置き換える。例をそのまま入力しない。
 
-追加 agent 用の tab は `tab create --workspace <workspace-id> --label ai-<any> --cwd <remote-cwd> --env HERDR_ENV=1 --no-focus` で作る。作成応答の root pane を直ちに同じ `ai-<any>` に rename し、shell pane を用意して ID を得てから agent を起動する。起動後、作業 prompt より先に初回 prompt で担当範囲、対象 ID、shell pane の label / ID、shell routing を指示し、初期確認を待つ。remote agent 自身が shell pane を操作するときは、その remote server の pane ID を使った `herdr pane run <shell-pane-id> "<project command>"` と `herdr pane read <shell-pane-id>` などを使う。
+追加 agent 用の tab は `tab create --workspace <workspace-id> --label ai-<any> --cwd <remote-cwd> --no-focus` で作る。作成応答の root pane を直ちに同じ `ai-<any>` に rename し、shell pane を用意して ID を得てから agent を起動する。起動後、作業 prompt より先に初回 prompt で担当範囲、対象 ID、shell pane の label / ID、shell routing を指示し、初期確認を待つ。remote agent 自身が shell pane を操作するときは、その remote server の pane ID を使った `herdr pane run <shell-pane-id> "<project command>"` と `herdr pane read <shell-pane-id>` などを使う。
 
 Herdr の `agent start` に渡す live agent name は tab label と別の値である。live name は server 内で一意な短い名前を付け、返却 ID も記録する。たとえば tab label が `ai-buildhost-main` でも live name は workspace ID と role を使った `ai-w7-main` にできる。最大 32 文字などの現行制約を `herdr agent` help で確認する。
 

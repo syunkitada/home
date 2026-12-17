@@ -62,12 +62,12 @@ sequenceDiagram
 - 新しい workspace では作成応答の ID を使って tab / root shell pane を命名し、作成時は `--no-focus` で現在の focus を保つ。既存 workspace に task pane がない場合は新しい task tab を作ります。
 
   ```bash
-  herdr workspace create --cwd <local-cwd> --label <task-label> --env HERDR_ENV=1 --no-focus
+  herdr workspace create --cwd <local-cwd> --label <task-label> --no-focus
   herdr tab rename <returned-tab-id> ai-local-<name>
   herdr pane rename <returned-root-pane-id> ai-local-<name>-shell1
   ```
 
-  `<local-cwd>` は local Herdr shell の現在の cwd です。既存 workspace に tab だけを追加する場合は `tab create --workspace <workspace-id> --label ai-local-<name> --cwd <local-cwd> --env HERDR_ENV=1 --no-focus` を使い、返された root pane を `ai-local-<name>-shell1` に rename します。
+  `<local-cwd>` は local Herdr shell の現在の cwd です。既存 workspace に tab だけを追加する場合は `tab create --workspace <workspace-id> --label ai-local-<name> --cwd <local-cwd> --no-focus` を使い、返された root pane を `ai-local-<name>-shell1` に rename します。
 - local 作業と local machine を対象にする手順書にはこの pattern を使う。手順の project command は local shell pane だけで実行し、SSH 接続を開始せず、remote host や remote Herdr 上では command を実行しない。
 - `hostname` と `pwd` を確認してから作業を始める。shell pane が SSH session に変わった、host / cwd を確認できない、または想定と異なる場合は停止する。
 - SSH や remote Herdr へ自動で切り替えない。remote 作業が必要になったら、local 作業を止めて SSH remote shell または remote Herdr の pattern を選び直す。

@@ -77,12 +77,12 @@ sequenceDiagram
 - workspace / tab の作成形式は次のとおり。`<remote-cwd>` は user / docs で確認できる remote path を使う。workspace が既にあり tab / pane だけがない場合は `workspace create` ではなく `tab create --workspace <workspace-id> ...` を使う。作成 command は `--no-focus` を付ける。
 
   ```bash
-  herdr --machine <profile> workspace create --cwd <remote-cwd> --label <task-label> --env HERDR_ENV=1 --no-focus
+  herdr --machine <profile> workspace create --cwd <remote-cwd> --label <task-label> --no-focus
   herdr --machine <profile> tab rename <returned-tab-id> ai-remote-bootstrap-<name>
   herdr --machine <profile> pane rename <returned-root-pane-id> ai-remote-bootstrap-<name>
   ```
 
-  既存 workspace に tab を追加するときは `herdr --machine <profile> tab create --workspace <workspace-id> --label ai-remote-bootstrap-<name> --cwd <remote-cwd> --env HERDR_ENV=1 --no-focus` を使い、返された root pane ID をすぐ `ai-remote-bootstrap-<name>` に rename します。
+  既存 workspace に tab を追加するときは `herdr --machine <profile> tab create --workspace <workspace-id> --label ai-remote-bootstrap-<name> --cwd <remote-cwd> --no-focus` を使い、返された root pane ID をすぐ `ai-remote-bootstrap-<name>` に rename します。
 - local Codex はすべての remote Herdr control command に `herdr --machine <profile>` を付け、remote workspace と pane ID を使う。project command は `herdr --machine <profile> pane run <shell-pane-id> "<command>"` で remote shell pane に送り、`pane wait-output` / `pane read` で結果を確認する。
 - project command の前に shell pane から `hostname` と `pwd` を確認し、依頼された remote machine と cwd に一致することを照合する。一致しない場合や認証・秘密情報を求められた場合は停止して報告し、ユーザーの判断を待つ。
 - local Codex の内部 shell は Herdr control command に限る。この pattern では remote Codex を起動せず、SSH session も作らない。

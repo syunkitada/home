@@ -29,7 +29,7 @@ local shell、SSH remote shell、remote machine shell は別 pattern として�
 
 SSH 接続、host 照合、認証のいずれかに失敗したら remote-shell 作業を止め、失敗した接続先と内容を報告して、どう続けるかユーザーに判断を求める。別 host、別認証方法、local-shell、remote Herdr へ自動で切り替えない。ユーザーの判断が返るまで SSH に依存する作業を再開しない。
 
-Herdr CLI を使う agent は `HERDR_ENV=1` の Herdr pane 内で動作し、実行前に現行 binary の help を確認する。bare `herdr` は TUI を起動または attach するため、CLI discovery に使わない。
+Herdr CLI は環境変数の値に関係なく操作する。実行前に現行 binary の help を確認する。bare `herdr` は TUI を起動または attach するため、CLI discovery に使わない。
 
 ## Workspace の作成・再利用
 
@@ -141,11 +141,7 @@ local 作業と SSH 作業の詳細は、それぞれ [local shell](./patterns/l
 
 ### 1. Herdr と対象 machine を確認する
 
-Herdr を操作する前に、現在の agent が Herdr pane 内にいて `HERDR_ENV=1` であることを確認する。満たさなければ操作を止め、Herdr pane で実行していないことを説明する。Herdr binary の `herdr --help` と必要な command group の help を現行 syntax の根拠にする。bare `herdr` は TUI を起動または attach するため、CLI discovery に使わない。
-
-- `HERDR_ENV=1` は Herdr skill が pane 内の agent であることを確認するために使う。この環境では zsh 設定 [herdr.zsh](../../../home/.config/zsh/herdr.zsh) が設定する。
-- この環境から Herdr TUI 自体を起動・attach するときは、その起動 command に限り `unset HERDR_ENV` を実行する。設定を残すと Herdr の nested 起動と誤認されることがある。Herdr pane 内で control command を使うときは `HERDR_ENV` を解除しない。
-- 新規 agent / shell pane の environment には `HERDR_ENV=1` を渡す。zsh 全体の設定はこの workflow から変更しない。
+Herdr CLI の操作可否を `HERDR_ENV` の有無や値で判断しない。`HERDR_ENV` を確認・設定・解除せず、Herdr binary の `herdr --help` と必要な command group の help を現行 syntax の根拠にする。bare `herdr` は TUI を起動または attach するため、CLI discovery に使わない。
 
 remote machine は利用者が指定した profile を使う。指定がなければ `herdr machine list --json` から profile ID、label、enabled state だけを抽出して候補を確認し、接続先を一意に判断できないときは利用者に選んでもらう。必要な項目だけに絞れない場合は一覧を読まず、profile の指定を利用者に求める。saved profile の接続状態は `herdr machine status <profile> --json` で確認する。remote command の API forwarding には両端の対応と稼働中かつ互換性のある remote server が必要である。失敗時に local へ誤 routing せず、状態を報告する。
 

@@ -80,11 +80,9 @@ local Herdr の `ai-<any>` / `ai-<any>-shell<M>` pane で local machine 上の�
 
 Upstream Herdr skill は blocked UI を読んでから利用者へ尋ねるよう案内している。この workflow ではユーザーが明示した仲介方針に合わせ、local Codex が明確に依頼範囲内の通常 approval だけを扱う。remote agent 自身は approval を自動で選ばず、local Codex が dialog を読み、必要なら人に escalation する。Herdr が blocked と判定した agent に `agent prompt` を送らず、dialog を確認してから agent key を操作する。
 
-## HERDR_ENV
+## Herdr CLI と環境変数
 
-この repository の [herdr.zsh](../../../home/.config/zsh/herdr.zsh) は `HERDR_ENV=1` を export する。理由は、この zsh から起動した AI が Herdr CLI を使えるようにし、Upstream Herdr skill が pane 内での実行条件として確認するためである。
-
-この設定を残した shell から Herdr TUI 自体を起動すると nested Herdr 起動と誤認される可能性があるため、TUI を起動・attach するときは `unset HERDR_ENV` を先に実行する。workflow skill は agent pane 内で `HERDR_ENV` を解除せず、新規 agent / shell pane の environment に `HERDR_ENV=1` を渡す。shell 設定自体は変更しない。
+この workflow は `HERDR_ENV` の有無や値を Herdr 操作の条件にしない。操作前に環境変数を確認・設定・解除せず、新規 workspace、tab、pane の作成時にも `HERDR_ENV` を注入しない。CLI syntax は利用する machine の `herdr --help` と該当 command group の help で確認する。
 
 ## 参考資料
 
@@ -92,12 +90,11 @@ Upstream Herdr skill は blocked UI を読んでから利用者へ尋ねるよ�
 
 | 参照資料 | 固定 commit | 参照した内容と採用 |
 | --- | --- | --- |
-| [herdrdev/herdr: `skills/herdr/SKILL.md`](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/skills/herdr/SKILL.md)<br>[調査ノート](../../_scrapes/_repo_notes/herdrdev_herdr/README.md) | `e8d7d9705a7a2c89cef4dd42079379f05685af87` | `HERDR_ENV` の要件、machine forwarding、ID に基づく操作、agent / pane command の選び分け、blocked / timeout 後の再確認を採用。起動条件は本 repository の shell 作業方針に合わせて明示指定不要へ広げた。 |
+| [herdrdev/herdr: `skills/herdr/SKILL.md`](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/skills/herdr/SKILL.md)<br>[調査ノート](../../_scrapes/_repo_notes/herdrdev_herdr/README.md) | `e8d7d9705a7a2c89cef4dd42079379f05685af87` | machine forwarding、ID に基づく操作、agent / pane command の選び分け、blocked / timeout 後の再確認を採用。upstream の `HERDR_ENV` 条件は、この workflow では環境変数に依存しないという方針に合わせて採用しない。 |
 | [Agent automation](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/agent-automation.mdx) | 同上 | workspace/tab/pane と agent の責務、shell pane での通常 command、agent lifecycle の違いを採用。 |
 | [Connecting machines](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/connecting-machines.mdx) | 同上 | saved machine profile と remote server を使うこと、認証や remote server setup を勝手に行わないことを採用。 |
 | [CLI reference](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/cli-reference.mdx)<br>[Pane schema](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/src/api/schema/panes.rs) | 同上 | ID を作成応答から取得すること、command syntax と `pane layout` を installed binary で確認すること、pane label の初期設定に関する制約を確認。workspace / tab / pane の list response と machine profile は必要 fields に絞り、layout は対象 pane の `rect.width` / `rect.height` だけを読む。 |
 | [Concepts](https://github.com/herdrdev/herdr/blob/e8d7d9705a7a2c89cef4dd42079379f05685af87/docs/next/website/src/content/docs/concepts.mdx) | 同上 | workspace / tab / pane / agent / session の概念と pane の永続性を採用。 |
-| [local herdr.zsh](../../../home/.config/zsh/herdr.zsh) | 作業ツリーの dotfiles | `HERDR_ENV=1` の設定理由と Herdr TUI 起動前の `unset HERDR_ENV` に関する利用者固有の運用を反映。 |
 
 Herdr の仕様や command 名は更新されるため、実行時は必ず利用する machine の `herdr --help` と該当 command group を確認する。調査時点で local / remote binary のバージョン、profile、remote server compatibility、remote zsh startup は未確認であり、skill で実行前に確認する。
 
