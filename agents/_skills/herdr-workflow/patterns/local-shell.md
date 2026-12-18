@@ -2,7 +2,7 @@
 
 ## 適用場面
 
-local Codex が local Herdr の shell pane を通じて作業する、基本の local 作業 pattern です。手順書に沿う local 作業でも、その手順の shell command はこの pane から実行します。Codex pane を使う場合は tab / Codex pane を `ai-local-<name>`、対応する shell pane を `ai-local-<name>-shell<M>` と命名します。local Codex が Herdr を外から制御する場合は task workspace / tab を用意し、root pane を shell として使います。この pattern では SSH 接続を開始せず、project command は local shell で実行します。remote host や remote Herdr 上の作業は対象外です。
+利用者が local Herdr pane を指定した場合や、長時間 process の維持・可視性・対話操作など pane を使う具体的な理由がある場合に適用します。通常の local shell 作業は Codex の shell で行い、この pattern のために Herdr workspace / pane を作りません。pattern を選んだら、Codex pane を使う場合は tab / Codex pane を `ai-local-<name>`、対応する shell pane を `ai-local-<name>-shell<M>` と命名します。local Codex が Herdr を外から制御する場合は task workspace / tab を用意し、root pane を shell として使います。この pattern では SSH 接続を開始せず、project command は local shell で実行します。remote host や remote Herdr 上の作業は対象外です。
 
 ## 流れ
 
@@ -48,9 +48,9 @@ sequenceDiagram
 
 ## 運用
 
-- local Codex は local Herdr の workspace / tab / pane を再利用または準備し、作成や配置のために利用者の UI 操作を待ちません。同じ task の workspace / pane が安全に再利用できなければ、task 名と既知の local cwd から新規 workspace を作ります。既存の非 `ai-` pane は操作しません。
+- この pattern を選んだ場合、local Codex は local Herdr の workspace / tab / pane を再利用または準備し、作成や配置のために利用者の UI 操作を待ちません。同じ task の workspace / pane が安全に再利用できなければ、task 名と既知の local cwd から新規 workspace を作ります。既存の非 `ai-` pane は操作しません。
 - Codex pane が task tab 内にある場合は tab / Codex pane を `ai-local-<name>`、shell pane を `ai-local-<name>-shell<M>` にします。local Codex が外から Herdr を制御する場合は tab を `ai-local-<name>`、root shell pane を `ai-local-<name>-shell1` とし、別の Codex agent を起動しません。`hostname` と `pwd` などで local host と cwd を確認してから project command を実行します。pane が SSH session に変わった、host が一致しない、または実行先を特定できない場合は停止します。
-- local Herdr command に `--machine` を付けません。project command は割り当てた local shell pane で実行し、結果も同じ pane で確認します。
+- local Herdr command に `--machine` を付けません。project command は割り当てた local shell pane で実行し、結果も同じ pane で確認します。通常の local 作業でこの pattern を選ばない場合は Codex の shell で実行します。
 - shell pane の準備、`ai-` label の確認、Codex 内部 shell の制限は [`../SKILL.md`](../SKILL.md) に従います。
 
 ## Local shell の実行手順
@@ -68,6 +68,6 @@ sequenceDiagram
   ```
 
   `<local-cwd>` は local Herdr shell の現在の cwd です。既存 workspace に tab だけを追加する場合は `tab create --workspace <workspace-id> --label ai-local-<name> --cwd <local-cwd> --no-focus` を使い、返された root pane を `ai-local-<name>-shell1` に rename します。
-- local 作業と local machine を対象にする手順書にはこの pattern を使う。手順の project command は local shell pane だけで実行し、SSH 接続を開始せず、remote host や remote Herdr 上では command を実行しない。
+- local Herdr pane が必要または有用な local 作業にこの pattern を使う。手順書に沿うという理由だけで pane を必須にしない。pattern を選んだ後は手順の project command を local shell pane だけで実行し、SSH 接続を開始せず、remote host や remote Herdr 上では command を実行しない。
 - `hostname` と `pwd` を確認してから作業を始める。shell pane が SSH session に変わった、host / cwd を確認できない、または想定と異なる場合は停止する。
 - SSH や remote Herdr へ自動で切り替えない。remote 作業が必要になったら、local 作業を止めて SSH remote shell または remote Herdr の pattern を選び直す。
