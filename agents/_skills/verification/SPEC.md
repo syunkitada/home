@@ -31,7 +31,7 @@
 
 - 検証結果を受けたバグ修正や実装変更。変更は `implementation`、挙動のテスト駆動は `tdd` を使う。
 - 原因究明だけを目的とする診断。再現と切り分けを別の依頼として扱う。
-- レビューだけを目的とする依頼。差分の不具合・回帰評価は `code-review` を使う。
+- レビューだけを目的とする依頼。差分や成果物の問題評価は `review` を使う。
 - 検証を理由にしたcommit、push、branch、PR、merge、release、外部サービスへの更新。
 - 現在の変更と関係のない全体テストだけを、完了の根拠にすること。
 
@@ -56,7 +56,7 @@
 | [implementation/SKILL.md](../implementation/SKILL.md) | 実装単位、受け入れ条件、完了前の差分・未確認事項確認 | 実装後にverificationを独立した完了ゲートとして使う |
 | [task-planning/SKILL.md](../task-planning/SKILL.md) | 受け入れ条件、検証方法、未解決事項、チェックポイント | 計画の受け入れ条件と検証方法を照合する |
 | [tdd/SKILL.md](../tdd/SKILL.md) | focused test、関連テスト、必要な広い検証、テスト不能時の代替検証 | 挙動変更の検証範囲と未確認経路の報告へ反映する |
-| [code-review/SKILL.md](../code-review/SKILL.md) | レビュー対象の固定、根拠、再現可能な検証、未確認事項 | レビューと完了検証の責務を分け、必要な場合に組み合わせる |
+| [review/SKILL.md](../review/SKILL.md) | レビュー対象の固定、根拠、再現可能な検証、未確認事項 | レビューと完了検証の責務を分け、必要な場合に組み合わせる |
 | [git-workflow/SKILL.md](../git-workflow/SKILL.md) | Git操作と外部状態変更の安全な扱い | 検証からcommit、push、PRなどを分離する |
 
 この一覧は内容を照合して整理した設計根拠です。`verification` の初出コミット `f3b9a25` に、これらの出典が明示的に記録されていたことを示すものではありません。

@@ -99,7 +99,7 @@ description: 新機能、修正、改善などの依頼を実行可能な作業�
 ## 境界
 
 - 計画だけの依頼では、プロダクトのコード、設定、テスト、生成物を変更しない。
-- レビューだけの依頼は [code-review](../code-review/SKILL.md) の対象とし、計画作成へ置き換えない。
+- レビューだけの依頼は [review](../review/SKILL.md) の対象とし、計画作成へ置き換えない。
 - 実装は [implementation](../implementation/SKILL.md) に引き渡し、計画中に実装を始めない。
 - 挙動変更のテスト設計は [tdd](../tdd/SKILL.md)、完了前の確認は [verification](../verification/SKILL.md) に分ける。
 - commit、push、branch、PR、merge、releaseの作成・実行は、ユーザーが明示した場合だけ [git-workflow](../git-workflow/SKILL.md) の手順で行う。
