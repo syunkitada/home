@@ -26,11 +26,14 @@ $prose-writing write incident-report この障害の記録から、時系列、�
 $prose-writing write ticket この要件から、Jiraのタスクのタイトル、本文、作業チェックリストを書いて
 $prose-writing write ticket この作業メモから、進んだことと次に確認することをチケットのコメントにまとめて
 $prose-writing write wiki このタスク一覧を、状態ラベルと次の対応が分かる進捗表にして
+$prose-writing edit wiki 必要な条件を残し、ページ全体の節順と重複を見直して
 ~~~
 
 タイトルは英語を標準とし、依頼で指定された言語や掲載先の言語規約に従います。本文の言語や形式は、依頼内容、素材、出力先から判断します。事実確認やリポジトリ内の文書変更を伴う場合は、必要に応じて別のskillと組み合わせます。
 
 障害の報告で `report` と指定すると、報告の目的に合わせて障害速報か事後の障害レポートを選びます。[報告形式の選び方と共通原則](./references/formats/report.md)
+
+Wikiでは、読者が答えを探す順に構成を整え、修正後にページ全体の流れを見直します。[Wikiのガイド](./references/formats/wiki.md)
 
 ## 保守
 

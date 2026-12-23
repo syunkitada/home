@@ -59,3 +59,13 @@ repositories:
   revision: master
   path: _repos/herdrdev_herdr
   commit: e8d7d9705a7a2c89cef4dd42079379f05685af87
+- name: callstackincubator_agent-skills
+  url: https://github.com/callstackincubator/agent-skills.git
+  revision: main
+  path: _repos/callstackincubator_agent-skills
+  commit: 59e9d17446a248b21d86f078fcd0bd2d36db1ca4
+- name: anthropics_skills
+  url: https://github.com/anthropics/skills.git
+  revision: main
+  path: _repos/anthropics_skills
+  commit: 719bc4d770751e89b8937629f83a2f87bcdef070

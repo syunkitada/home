@@ -20,5 +20,7 @@
 | [`lukk17_agent-standards/`](./lukk17_agent-standards/) | `Lukk17/agent-standards` の分析ノート |
 | [`mitch-avis_agent-skills/`](./mitch-avis_agent-skills/) | `mitch-avis/agent-skills` の分析ノート |
 | [`herdrdev_herdr/`](./herdrdev_herdr/) | `herdrdev/herdr` の Herdr CLI・agent automation 調査ノート |
+| [`callstackincubator_agent-skills/`](./callstackincubator_agent-skills/README.md) | 読者の目的に沿った文書構成と説明の絞り方の調査ノート |
+| [`anthropics_skills/`](./anthropics_skills/README.md) | 完成稿の通読と読者視点での確認方法の調査ノート |
 
 各レポジトリのディレクトリには `README.md` を置き、直接の子ファイルとその役割を記載します。ノートの追加・更新時は、調査日と対象コミットを必ず更新してください。

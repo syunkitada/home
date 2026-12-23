@@ -10,4 +10,4 @@
 | [formats/](./formats/README.md) | 技術、プロダクト、障害速報・事後報告、チケット、Wiki、Slack、Markdownの形式別ガイド |
 | [diagrams/](./diagrams/README.md) | Mermaidなど図表の作成ガイド |
 | [languages/](./languages/README.md) | 日本語など言語固有の注意点 |
-| [review.md](./review.md) | 作成・編集後の自己点検項目 |
+| [review.md](./review.md) | 最終稿の通読と、内容・構成・形式の点検 |

@@ -23,3 +23,7 @@ repositories:
     revision: main
   - url: https://github.com/herdrdev/herdr.git
     revision: master
+  - url: https://github.com/callstackincubator/agent-skills.git
+    revision: main
+  - url: https://github.com/anthropics/skills.git
+    revision: main

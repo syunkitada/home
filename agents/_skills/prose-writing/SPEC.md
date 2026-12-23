@@ -42,6 +42,10 @@
 
 チケット内の作業一覧では、各項目の完了をチェックボックスで示します。Wikiなどの共有文書では、状態ラベル付きの表で複数タスクの進捗と次の対応を示します。元のチケットがある場合は、確認した時点の状態を載せ、元のチケットへのリンクを添えます。
 
+### Wikiは節の役割を決めてから文を整える
+
+読者が答えを探す順に構成を決めます。編集では、現稿の各節が実際に答えている問いを並べ、節をまたぐ重複や前提の後出しを見つけます。見出しを変更・統合する場合は、既存の節リンクが意図した箇所を指すか確認します。説明を削るときは、読者の判断に必要な条件や、該当箇所から読み始める読者に必要な注意を残します。部分修正でも、参照できる最終稿を通読してページ全体の整合を確認し、編集は依頼範囲で行います。
+
 ### 文書の固有規約を優先する
 
 Markdownでも、ADR、変更履歴、skill manifest、エージェント指示、ライセンスなどは固有の形式や外部規約を持つ場合があります。一般的な文体・書式ルールで上書きせず、依頼された文章部分を文書の役割を保って扱います。READMEの節順、Mermaid、バッジ、パスのリンク化などを全プロジェクトに機械的に要求しません。
@@ -65,6 +69,10 @@ Markdownでも、ADR、変更履歴、skill manifest、エージェント指示�
 | [`coji/natural-japanese`](https://github.com/coji/natural-japanese)<br>[調査ノート](../../_scrapes/_repo_notes/coji_natural-japanese/README.md) | `03bc944a0c4a9f0b2a66eab065b30de5c529bf08` | `skills/natural-japanese/SKILL.md` | 素材にない事実や意見を足さないこと、読者と目的を先に定めること。 |
 | [`seb1n/awesome-ai-agent-skills`](https://github.com/seb1n/awesome-ai-agent-skills)<br>[調査ノート](../../_scrapes/_repo_notes/seb1n_awesome-ai-agent-skills/README.md) | `75865a5d037a4cdaa7f409a4ec14ab9b0292920b` | `writing-and-content/technical-writing/SKILL.md` | 文書種別、読者、素材、構成、ナビゲーション、正確性を確認する流れ。 |
 | [`riekelt/technical-writer`](https://github.com/riekelt/technical-writer)<br>[調査ノート](../../_scrapes/_repo_notes/riekelt_technical-writer/README.md) | `85e53729dd959a2795d593d6769068e342cf3486` | `plugins/technical-writer/skills/technical-writing/SKILL.md` | 文書種別・読者・目的・対象外の整理、情報源の確認、形式別指針の分離。 |
+| [`callstackincubator/agent-skills`](https://github.com/callstackincubator/agent-skills/blob/59e9d17446a248b21d86f078fcd0bd2d36db1ca4/skills/writing-user-docs/SKILL.md)<br>[調査ノート](../../_scrapes/_repo_notes/callstackincubator_agent-skills/README.md) | `59e9d17446a248b21d86f078fcd0bd2d36db1ca4` | `skills/writing-user-docs/SKILL.md` の Scope、Structure | 読者の判断への影響で情報を選ぶこと、目的に沿った見出し、操作前の前提提示。 |
+| [`anthropics/skills`](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/doc-coauthoring/SKILL.md)<br>[調査ノート](../../_scrapes/_repo_notes/anthropics_skills/README.md) | `719bc4d770751e89b8937629f83a2f87bcdef070` | `skills/doc-coauthoring/SKILL.md` の Near Completion、Reader Testing | 完成稿を通読して節間の重複と矛盾を確認し、会話を知らない読者の問いに答えられるか確かめること。 |
+
+既存原稿の各節の役割から構成を見直す手順には、Purdue OWLの [Reverse Outlining](https://owl.purdue.edu/owl/general_writing/the_writing_process/reverse_outlining.html) を参考にしました（2026-12-24確認）。
 
 ## 構成
 
