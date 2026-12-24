@@ -69,3 +69,13 @@ repositories:
   revision: main
   path: _repos/anthropics_skills
   commit: 719bc4d770751e89b8937629f83a2f87bcdef070
+- name: EveryInc_compound-engineering-plugin
+  url: https://github.com/EveryInc/compound-engineering-plugin.git
+  revision: main
+  path: _repos/EveryInc_compound-engineering-plugin
+  commit: 1d2fa0359d54fa43430476b8b444ca40ba6b341a
+- name: TylerAkins_ai-agent-skills
+  url: https://github.com/TylerAkins/ai-agent-skills.git
+  revision: main
+  path: _repos/TylerAkins_ai-agent-skills
+  commit: 8e30a0ab925608d2e84268a5be33d965722837f6

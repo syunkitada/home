@@ -27,3 +27,7 @@ repositories:
     revision: main
   - url: https://github.com/anthropics/skills.git
     revision: main
+  - url: https://github.com/EveryInc/compound-engineering-plugin.git
+    revision: main
+  - url: https://github.com/TylerAkins/ai-agent-skills.git
+    revision: main
