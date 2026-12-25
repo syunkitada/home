@@ -31,3 +31,9 @@ repositories:
     revision: main
   - url: https://github.com/TylerAkins/ai-agent-skills.git
     revision: main
+  - url: https://github.com/lwp659/codex-memory-skill.git
+    revision: main
+  - url: https://github.com/srmdn/agent-skills.git
+    revision: main
+  - url: https://github.com/leanderpaul/ai-skills.git
+    revision: main

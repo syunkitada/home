@@ -79,3 +79,18 @@ repositories:
   revision: main
   path: _repos/TylerAkins_ai-agent-skills
   commit: 8e30a0ab925608d2e84268a5be33d965722837f6
+- name: lwp659_codex-memory-skill
+  url: https://github.com/lwp659/codex-memory-skill.git
+  revision: main
+  path: _repos/lwp659_codex-memory-skill
+  commit: 2a5d6ec068e71fc4fd23043683739d3e58868430
+- name: srmdn_agent-skills
+  url: https://github.com/srmdn/agent-skills.git
+  revision: main
+  path: _repos/srmdn_agent-skills
+  commit: c6ba8f782844c95352f8b5350e39456de252107a
+- name: leanderpaul_ai-skills
+  url: https://github.com/leanderpaul/ai-skills.git
+  revision: main
+  path: _repos/leanderpaul_ai-skills
+  commit: 4dfa1cd5e3b084dea997cecfc8ccfd6938c84c13

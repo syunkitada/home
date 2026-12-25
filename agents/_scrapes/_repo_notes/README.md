@@ -24,5 +24,8 @@
 | [`anthropics_skills/`](./anthropics_skills/README.md) | 完成稿の通読と読者視点での確認方法の調査ノート |
 | [`EveryInc_compound-engineering-plugin/`](./EveryInc_compound-engineering-plugin/README.md) | 計画の詳しさと既存計画の見直し方の調査ノート |
 | [`TylerAkins_ai-agent-skills/`](./TylerAkins_ai-agent-skills/README.md) | タスク間の依存関係と要件・検証の照合方法の調査ノート |
+| [`lwp659_codex-memory-skill/`](./lwp659_codex-memory-skill/README.md) | タスクの現在地と次の一手を残す引き継ぎ記録の調査ノート |
+| [`srmdn_agent-skills/`](./srmdn_agent-skills/README.md) | 保存済みの引き継ぎ記録を成果物の現状と照合する手順の調査ノート |
+| [`leanderpaul_ai-skills/`](./leanderpaul_ai-skills/README.md) | 計画と実行中の状態を分けて保存する手順の調査ノート |
 
 各レポジトリのディレクトリには `README.md` を置き、直接の子ファイルとその役割を記載します。ノートの追加・更新時は、調査日と対象コミットを必ず更新してください。
