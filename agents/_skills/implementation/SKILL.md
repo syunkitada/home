@@ -15,6 +15,8 @@ description: 仕様、チケット、または明示された要件に基づい�
 
 計画だけの依頼では変更を開始しない。レビューだけの依頼は [review](../review/SKILL.md)、完了可否の確認だけの依頼は [verification](../verification/SKILL.md) を使う。
 
+実装する依頼では、最初のファイル変更前に [task-context](../task-context/SKILL.md) の開始・再開手順を適用し、セッションのタスク記録を用意する。
+
 ### 2. 根拠と変更範囲を固定する
 
 次の順で根拠を確認する。

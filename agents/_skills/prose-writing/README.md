@@ -4,6 +4,8 @@
 
 実行入口は [SKILL.md](./SKILL.md)、設計根拠と保守契約は [SPEC.md](./SPEC.md) です。
 
+文書をファイルとして作成・更新する場合は、最初のファイル変更前にタスク記録を用意します。 [task-context](../task-context/README.md)
+
 ## Index
 
 | パス | 役割 |

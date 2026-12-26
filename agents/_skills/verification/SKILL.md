@@ -63,6 +63,8 @@ README、CI、Makefile、`package.json`、`pyproject.toml`、`go.mod`、`Cargo.t
 
 証拠がない主張は成功として報告しない。「おそらく」「問題なさそう」などの推測で完了を表現せず、検証後の実際の状態を報告する。commit、push、PR、releaseなどは [git-workflow](../git-workflow/SKILL.md) の手順に分ける。
 
+このセッションで使っている対象作業のタスク記録があれば、[task-context の確認結果を記録する手順](../task-context/SKILL.md#既存のタスク記録に確認結果を残す) に従い、検証結果と未確認事項を記録する。
+
 ## 境界
 
 - 検証だけの依頼では、失敗を隠すために実装を変更しない。

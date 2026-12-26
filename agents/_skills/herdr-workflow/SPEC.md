@@ -51,9 +51,15 @@
 - workspace ID は Herdr server ごとに管理する。local Herdr shell / SSH shell 経路は SSH host 上に Herdr workspace を作らず、local Herdr の workspace を使う。通常の local 作業には Herdr workspace を作らない。remote Herdr 経路では指定した remote server に workspace を作る。一つの論理的な作業単位が local と remote の両経路を使う場合、それぞれの server に対応する workspace を持つ。
 - Herdr workspace は filesystem / Git checkout を分離しない。別 workspace の並行作業で変更範囲が重なる場合は直列化するか、利用者と合意して worktree を分ける。
 - 対話型 Codex は必ず `codex --no-daemon` で起動する。Herdr の `agent start --kind codex` では `--` より後ろに `--no-daemon` を渡し、remote Herdr の場合も同様にする。
-- 新しい local / remote Codex を起動したら、作業を依頼する前に初回 prompt を送る。prompt には tab の `<any>` 識別子、担当範囲と作業目的、担当 role が定義されていればその role、machine / workspace / tab / pane の ID、使用する `ai-<any>-shell<M>` の label と pane ID、Herdr 経由で shell command を実行する指示、host / cwd の照合、秘密情報の禁止を含める。初期確認の報告を受けてから実作業を依頼する。
-- shell pane や接続先を変更した場合、または再利用する agent に初回 routing 指示が伝わっているか確認できない場合は、作業 prompt の前に初回指示を送り直す。
+- 新しい local / remote Codex を起動したら、作業を依頼する前に初回 prompt を送る。既存 shell pane を割り当てる場合は、ローカル Codex が入力待ちを確かめてから送る。prompt には tab の `<any>` 識別子、担当範囲と作業目的、担当 role が定義されていればその role、machine / workspace / tab / pane の ID、使用する `ai-<any>-shell<M>` の label と pane ID、pane ごとの照合先 hostname と cwd、Herdr 経由で shell command を実行する指示、秘密情報の禁止を含める。agent は入力待ちを確認してから hostname と cwd を照合する。ローカル Codex は両方の一致が報告され、agent が指示待ちになってから実作業を依頼する。
+- shell pane や接続先を変更した場合、または再利用する agent に初回 routing 指示が伝わっているか確認できない場合は、同じ確認を経て作業 prompt の前に初回指示を送り直す。
 - workflow 完了後も pane と workspace を残し、cleanup は明示依頼がある場合だけ行う。
+
+### `task-context` との連携
+
+- 連携は中断・引き継ぎ後の再開に役立つ場合に限る。ローカル Codex が、同じ作業の既存 `context.md` を更新できる場合に、確認済みの実行先、Herdr server と workspace ID、最後の結果、次の確認事項を記録する。中断すると追跡が難しい操作は送信前に記録し、送信・完了・反映を確認した時点で更新する。タスクフォルダはセッション単位、Herdr workspace は成果目標と server 単位で管理する。
+- 結果が不明なまま中断する場合は、事前の記録がない操作も対象とする。ローカル Codex が、最後の確認結果、未確認の点、照合先を既存の更新可能な記録に残す。remote agent は、自分が確認した事実と未確認の点をローカル Codex に報告する。再開時に結果が判明したら、以前の未確認事項を確認結果と根拠に置き換え、次の一手を更新する。
+- SSH remote shell では Herdr server は local、実行ホストと cwd は SSH 接続先のものとして記録する。再開時は既存 pane を読み取り、シェルが入力可能だと確認してから照合コマンドを送る。前回の処理と反映範囲を確認してから再送を判断する。元の pane や agent がなくても、確認できる情報から照合する。Herdr が示す `blocked` は観測結果として扱い、タスクの `status` は残作業の進行可否で決める。
 
 ### local shell、SSH remote shell、remote machine shell
 

@@ -4,6 +4,8 @@ local machine 上の通常作業では Codex の shell を使います。Herdr p
 
 local Herdr pane は `ai-local-<name>`、remote pattern は接続先で確認した hostname を使う `ai-<hostname>-<name>` と、その `-shell<M>` pane を使います。図中の `hostname` は実際の remote hostname に置き換えてください。Herdr の対象確認、workspace と pane の準備、Codex の起動、shell routing、承認・引き継ぎなどの共通手順は [`../SKILL.md`](../SKILL.md) に従ってください。設計根拠と保守契約は [`../SPEC.md`](../SPEC.md) を参照してください。
 
+既存の shell pane を使う場合は、agent の初回指示や確認コマンドを送る前に [入力前の状態確認](../SKILL.md#既存の-shell-pane-への入力前に状態を確認する) を適用します。agent には [初回 prompt](../SKILL.md#初回-prompt) で照合先 hostname と cwd を渡し、両方の一致を確認してから作業を依頼します。中断後に残りの作業へ進む前は [再開時の照合](../SKILL.md#再開時の照合) を行います。
+
 ## Index
 
 | パス | 役割 |

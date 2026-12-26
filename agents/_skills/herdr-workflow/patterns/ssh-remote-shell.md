@@ -91,4 +91,4 @@ sequenceDiagram
 - 指示された手順に従って local Herdr の shell pane から SSH session を確立する。SSH agent など秘密入力を要しない認証方法を使い、秘密情報を `ai-` pane に入力しない。
 - 接続後は最初に `hostname` だけで remote host を照合する。一致した場合だけ指定された remote cwd へ移動し、`pwd` で cwd を照合する。project command は両方の確認後、SSH session を通じて remote host 上だけで実行する。local machine 上で代わりに実行しない。
 - SSH 接続、認証、接続先照合に失敗したら停止し、host とエラー内容を報告してユーザーに続行方法の判断を求める。別 host / 認証方法を試したり、local shell に fallback したりしない。判断があるまで SSH に依存する作業を再開しない。
-- disconnect や再認証が発生した場合も、ユーザーへ報告して判断を待つ。再開が決まった場合は接続先と shell history の安全性を確認し、`hostname` / `pwd` を再確認する。安全性を確認できない場合は新しい SSH shell pane を使う。
+- 既存 pane を再利用する場合は [入力前の状態確認](../SKILL.md#既存の-shell-pane-への入力前に状態を確認する) に従う。disconnect や再認証が発生した場合はユーザーへ報告して判断を待つ。結果が不明な操作は、更新可能な [既存のタスク記録](../SKILL.md#中断引き継ぎ時のタスク記録) に残す。再開が決まった場合は接続先と shell history の安全性を確認し、remote shell が入力可能な状態で `hostname` / `pwd` を再確認する。安全性を確認できない場合は新しい SSH shell pane を使う。

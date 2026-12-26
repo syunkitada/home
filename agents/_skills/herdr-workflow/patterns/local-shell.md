@@ -69,5 +69,5 @@ sequenceDiagram
 
   `<local-cwd>` は local Herdr shell の現在の cwd です。既存 workspace に tab だけを追加する場合は `tab create --workspace <workspace-id> --label ai-local-<name> --cwd <local-cwd> --no-focus` を使い、返された root pane を `ai-local-<name>-shell1` に rename します。
 - local Herdr pane が必要または有用な local 作業にこの pattern を使う。手順書に沿うという理由だけで pane を必須にしない。pattern を選んだ後は手順の project command を local shell pane だけで実行し、SSH 接続を開始せず、remote host や remote Herdr 上では command を実行しない。
-- `hostname` と `pwd` を確認してから作業を始める。shell pane が SSH session に変わった、host / cwd を確認できない、または想定と異なる場合は停止する。
+- 既存 pane を再利用する場合は [入力前の状態確認](../SKILL.md#既存の-shell-pane-への入力前に状態を確認する) を行う。`hostname` と `pwd` を確認してから作業を始める。shell pane が SSH session に変わった、host / cwd を確認できない、または想定と異なる場合は停止する。
 - SSH や remote Herdr へ自動で切り替えない。remote 作業が必要になったら、local 作業を止めて SSH remote shell または remote Herdr の pattern を選び直す。

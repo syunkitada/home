@@ -17,8 +17,12 @@ sequenceDiagram
     Human->>Local: remote task と対象 machine を指定
     Local->>Herdr: profile、workspace、ai- pane を確認
     Local->>Herdr: shell pane を用意し Codex を起動
-    Herdr->>Main: codex --no-daemon と初回 routing 指示
-    Local->>Herdr: 初期確認後に作業 prompt を送信
+    Herdr->>Main: codex --no-daemon で起動
+    Local->>Herdr: agent の状態と再利用する shell pane の入力待ちを確認
+    Herdr->>Main: 照合先 hostname と cwd を添えた初回指示を中継
+    Main-->>Herdr: hostname と cwd の照合結果を報告
+    Herdr-->>Local: 照合結果を中継
+    Local->>Herdr: 一致と指示待ちを確認して作業 prompt を送信
     Herdr->>Main: 作業内容を中継
 
     loop 作業と結果確認
@@ -46,7 +50,7 @@ sequenceDiagram
 - 小さく明確な作業範囲を一つの agent で扱えるときに選びます。
 - `ai-hostname-main` と `ai-hostname-main-shell1` は同じ remote workspace に置きます。起動、初回 prompt、shell pane の確認は [`../SKILL.md`](../SKILL.md) に従います。
 - local Codex は登録済み profile が指す remote Herdr 上で、依頼に合う workspace / tab / Codex pane / shell pane を自動で再利用または作成します。安全に再利用できる workspace がなければ task label と確認済み remote cwd で新しく作り、作成や pane 名・分割方向のためにユーザーを待ちません。
-- workspace と cwd を確認したら remote Codex を起動し、初回 routing check で hostname / cwd と idle 状態が確認でき次第、追加のユーザー確認を挟まず依頼済み task prompt を送ります。
+- workspace と cwd を確認したら remote Codex を起動します。[初回 prompt](../SKILL.md#初回-prompt) に従い、送信先の agent と再利用する shell pane の状態を確かめてから初回指示を送ります。新規作業は host / cwd の初回確認が済んだら依頼済みの範囲で始めます。中断した作業は [再開時の照合](../SKILL.md#再開時の照合) を済ませてから残りの作業を依頼します。
 - sudo、秘密情報、曖昧な判断が必要になった場合は作業を止め、local Codex 経由で利用者へ引き継ぎます。
 
 ## 起動と指揮の詳細手順
@@ -81,22 +85,34 @@ herdr --machine <profile> pane split <agent-pane-id> \
 herdr --machine <profile> pane rename <returned-shell-pane-id> ai-<any>-shell1
 herdr --machine <profile> agent start <live-agent-name> \
   --kind codex --pane <agent-pane-id> -- --no-daemon
+```
+
+[初回 prompt](../SKILL.md#初回-prompt) に従い、agent が指示を受け付けられる状態を確認する。既存 shell pane を割り当てる場合は、初回指示を送る前にシェルが入力を待っていることも確かめる。
+
+```bash
 herdr --machine <profile> agent prompt <live-agent-name> \
-  "<bootstrap prompt: identifier <any>, assignment, optional role, target IDs, ai-<any>-shell1 pane ID, shell-routing rules, host/cwd check, then wait>" \
+  "<bootstrap prompt: identifier <any>, assignment, optional role, target IDs, ai-<any>-shell1 pane ID, expected execution hostname and cwd, shell-routing rules, check pane readiness before host/cwd, report the match, then wait>" \
   --wait --timeout 120000
+```
+
+ローカル Codex は、初回確認で報告された hostname と cwd が両方とも指定値に一致し、agent が指示待ちであることを確認してから作業 prompt を送る。中断した作業の場合は、さらに [再開時の照合](../SKILL.md#再開時の照合) を済ませてから残りの作業を依頼する。
+
+```bash
 herdr --machine <profile> agent prompt <live-agent-name> \
   "<task prompt>" --wait --timeout 120000
 ```
 
 上記の `<...>` は、対象 machine の実際の profile / path / ID / prompt に置き換える。例をそのまま入力しない。
 
-追加 agent 用の tab は `tab create --workspace <workspace-id> --label ai-<any> --cwd <remote-cwd> --no-focus` で作る。作成応答の root pane を直ちに同じ `ai-<any>` に rename し、shell pane を用意して ID を得てから agent を起動する。起動後、作業 prompt より先に初回 prompt で担当範囲、対象 ID、shell pane の label / ID、shell routing を指示し、初期確認を待つ。remote agent 自身が shell pane を操作するときは、その remote server の pane ID を使った `herdr pane run <shell-pane-id> "<project command>"` と `herdr pane read <shell-pane-id>` などを使う。
+追加 agent 用の tab は `tab create --workspace <workspace-id> --label ai-<any> --cwd <remote-cwd> --no-focus` で作る。作成応答の root pane を直ちに同じ `ai-<any>` に rename し、shell pane を用意して ID を得てから agent を起動する。追加 agent にも [初回 prompt](../SKILL.md#初回-prompt) で照合先 hostname と cwd を渡し、両方の一致と指示待ちを確認してから作業を依頼する。remote agent 自身が shell pane を操作するときは、その remote server の pane ID を使った `herdr pane run <shell-pane-id> "<project command>"` と `herdr pane read <shell-pane-id>` などを使う。
 
 Herdr の `agent start` に渡す live agent name は tab label と別の値である。live name は server 内で一意な短い名前を付け、返却 ID も記録する。たとえば tab label が `ai-buildhost-main` でも live name は workspace ID と role を使った `ai-w7-main` にできる。最大 32 文字などの現行制約を `herdr agent` help で確認する。
 
 Codex は既存の ai tab / pane だけを再利用する。同じ作業の agent が実行中なら二重起動せず状態確認を続ける。別の進行中作業が同じ checkout を変更し得る場合は作業を直列化するか、必要な判断をユーザーに確認する。安全に再利用できる pane がないときは新しい tab / pane を作る。`agent start` は Herdr が認識できる idle な pane に対して行い、起動後に Herdr の agent 状態を確認してから prompt を送る。起動が `agent_not_ready` で返った場合は `agent read` などで状態を調べ、idle になる前に prompt を送らない。
 
 ### remote agent を指揮する
+
+中断した作業では、既存 agent の再利用時も起動し直した場合も、[再開時の照合](../SKILL.md#再開時の照合) で前回の操作と反映範囲を確認してから残りの作業を依頼する。前回の操作が続いている agent は出力と状態を読み取る。照合を remote Codex に頼む場合は、指示待ちの agent に状態や成果物の読み取りを依頼する。
 
 remote agent への prompt と応答の収集には `herdr --machine <profile> agent prompt/read/wait` を使う。prompt には少なくとも担当範囲・作業目的、remote cwd、対象 shell pane ID、内部 shell の使用制限、完了時に返す情報を含める。agent role が定義されている場合はそれも伝える。
 
@@ -106,8 +122,9 @@ remote agent には次を伝える。
 - プロジェクトの shell command は Codex pane と同じ `<any>` 識別子を持つ `ai-<any>-shell<M>` pane に `pane run` などで送り、その pane から出力を読む。
 - agent 自身の Codex shell から、Herdr CLI 以外の作業 command を実行しない。
 - ほかの Codex agent に直接 prompt を送らない。計画や結果はローカル Codex に返し、ローカル Codex が次の agent に中継する。
+- 結果を確認できない操作を残して止まる場合は、操作の概要、最後に確認した事実、未確認の点、照合に使える ID や成果物をローカル Codex に報告する。
 - sudo、認証情報、削除や影響の大きい変更、依頼の範囲外の判断では停止し、必要な判断をローカル Codex に返す。
 
 この shell routing は skill と prompt による運用規則であり、Herdr CLI や Codex が内部 shell の使用を技術的に遮断するものではない。内部 shell の使用自体を強制的に禁止する必要がある場合、Codex 側の tool / permission 制限を別途確認・設定できるまで実作業を始めない。
 
-command が shell pane に受理されたことは、処理が完了したことを意味しない。`pane wait-output` / `pane read` で状態と結果を確認し、次の command を送る。`agent prompt --wait` の timeout や `agent_prompt_stalled` は prompt が未送信だった証拠ではない。agent の状態と出力を確認するまでは prompt を再送しない。
+command が shell pane に受理されたことは、処理が完了したことを意味しない。`pane wait-output` / `pane read` で状態と結果を確認し、次の command を送る。`agent prompt --wait` の timeout や `agent_prompt_stalled` は prompt が未送信だった証拠ではない。agent の状態と出力を確認するまでは prompt を再送しない。結果が不明なまま中断する場合、対応する [既存のタスク記録](../SKILL.md#中断引き継ぎ時のタスク記録) を更新できれば、ローカル Codex は自分で確認した事実と remote agent から得られた報告を残す。

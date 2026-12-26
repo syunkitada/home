@@ -43,6 +43,24 @@ Herdr workspace を分けても、同じ checkout のファイル変更は分離
 
 pane を分割する場合、対象 pane が横長なら `right`、縦長または寸法を安全に読めない場合は `down` を使う。配置を決めるためだけにユーザーへ確認しない。
 
+## 中断・引き継ぎ時のタスク記録
+
+中断や引き継ぎ後の再開に役立つ場合は、セッションで利用中かユーザーが指定した、同じ作業の既存の `task-context` の記録を使う。更新できる場合、ローカル Codex が該当する `context.md` に接続経路、Herdr server（local または登録済み machine profile）と workspace ID、確認済みの実行ホストと cwd、最後に確認した結果、次に確かめることを短く残す。リモートの作業場所は親の `Workspaces` からもたどれるようにする。tab / pane ID は再開に必要な場合に添える。秘密情報や端末出力の全文は省く。
+
+中断すると追跡が難しい長時間処理や変更を始めるときは、更新可能な該当記録があれば、送信前に操作の概要と照合先を残す。送信、完了、変更の反映を確認できた段階で記録を更新し、照合に使えるジョブ ID などを添える。送信前の記録しか残っていない場合は送信の有無を未確認として扱う。
+
+想定外の timeout や切断で結果が不明なまま中断・引き継ぎする場合は、ローカル Codex が更新できる既存の `context.md` に操作の概要、最後に確認した事実、未確認の点、次の照合先を残す。事前に記録していなかった操作も対象にする。結果の取得が途切れた場合は、照合対象となる処理と、その結果を取得できなかった時点を記録する。
+
+### 再開時の照合
+
+中断した作業を再開する際は、記録の有無にかかわらず、選んだ経路の接続・承認手順に従って次を確認する。
+
+1. Herdr server と対象の ID を照合し、[対象制限](#必須の対象制限) に従って所属 tab と pane の label を確認する。記録された ID は対象候補を絞る手掛かりに使う。
+2. 既存の shell pane には [入力前の状態確認](#既存の-shell-pane-への入力前に状態を確認する) を適用する。既存の agent は `agent read` で現在の出力と状態を確認する。
+3. 選んだ経路の手順で実行ホストと cwd を確かめ、前回の操作の結果を現在の出力、ジョブの状態、成果物などから確認する。元の pane や agent が見つからない場合も、同じ許可済みの経路で確認できる情報を使う。後続作業が処理の完了を必要とする場合は結果を待ち、常駐プロセスは依頼に必要な稼働状態を確認する。一部が反映済みなら残りの範囲を確かめる。状態を確かめられない場合は、再送や結果に依存する作業を保留し、判明した状況と未確認の点を報告する。
+
+未確認として記録した操作の結果が判明したら、ローカル Codex が更新可能な該当の `context.md` で、未確認の記述を確認結果と根拠に置き換え、次の一手を更新する。照合だけで完了した場合も、その結果を残す。
+
 ## Codex の起動と初回 prompt
 
 ### 起動 command
@@ -57,28 +75,30 @@ remote Herdr では同じ command の前に `herdr --machine <profile>` を付�
 
 ### 初回 prompt
 
-新しい Codex を `ai-<any>` pane で起動したら、作業を依頼する前に shell の使い方を初回 prompt で伝える。これには local Codex と remote Herdr 上の Codex の両方を含む。先に対応する `ai-<any>-shell<M>` pane を用意し、所属 tab と pane label を確認して ID を取得する。shell pane が未用意、または対象 ID を特定できない場合は Codex に作業を依頼しない。
+新しい Codex を `ai-<any>` pane で起動したら、作業を依頼する前に shell の使い方を初回 prompt で伝える。これには local Codex と remote Herdr 上の Codex の両方を含む。先に対応する `ai-<any>-shell<M>` pane を用意し、所属 tab と pane label を確認して ID を取得する。既存の shell pane を割り当てる場合は、[入力前の状態確認](#既存の-shell-pane-への入力前に状態を確認する) で入力待ちと確認できたものを指定する。初回 prompt は、shell pane が準備でき、送信先の Codex が指示を受け付けられる状態を確認してから送る。
 
 初回 prompt には次を含める。
 
 - tab / pane label に使った `<any>` 識別子と、担当 role が定義されている場合はその role、対象 machine / workspace、Codex の tab / pane ID
-- 使用してよい shell pane の label と ID。複数ある場合は各 pane の役割も対応づける
+- 使用してよい shell pane の label と ID、照合先となる実行ホストの hostname と cwd。複数ある場合は pane ごとに役割と照合先を示す
 - shell command は指定した pane に Herdr CLI 経由で送り、結果も同じ pane から読むこと。Codex 内部 shell は Herdr の control command に限ること
-- 作業前に指定 pane から `hostname` と `pwd` などを確認し、利用者指定の machine / host / cwd と照合すること。不一致や接続状態が不明なら停止すること
+- 指定の shell pane と所属 tab が `ai-` であることを確認し、状態を読み取ること。シェルが入力を待っていると確認できたら `hostname` と `pwd` などを実行し、利用者指定の machine / host / cwd と照合すること。入力可能と確認できない場合や接続先が不一致の場合は状況を報告すること
 - 秘密情報を `ai-` pane に入力しないこと、sudo や認証が必要になったら停止して利用者へ引き継ぐこと
-- 初期確認が済んだら結果を報告して待ち、実作業の prompt を受けること
+- 実際に確認した hostname と cwd、その照合結果や未確認事項を報告し、実作業の指示を待つこと
+
+ローカル Codex は、作業に使う各 shell pane の hostname と cwd が指定値に一致したことを報告から確認し、送信先の agent が指示待ちになってから作業 prompt を送る。
 
 初回 prompt の例:
 
 ```text
 あなたの識別子は <any> です。担当 role が定義されている場合は <role> です。対象は machine <machine>、workspace <workspace-id>、tab ai-<any>（tab ID: <tab-id>）、Codex pane ai-<any>（pane ID: <codex-pane-id>）です。
 shell command は次の Herdr pane だけで実行してください。
-- label: ai-<any>-shell1 / pane ID: <shell-pane-id>
-Codex 内部 shell は Herdr control command に限り、project command は `herdr pane run` で上記 pane に送り、出力もその pane から確認してください。作業前に hostname と pwd を確認し、指定された接続先と cwd に合うか照合してください。不一致、認証要求、秘密情報の入力が必要な状態では停止して報告してください。秘密情報を ai- pane に入力してはいけません。
-初期確認の結果だけを報告し、実作業の指示を待ってください。
+- label: ai-<any>-shell1 / pane ID: <shell-pane-id> / 照合先 hostname: <expected-hostname> / 照合先 cwd: <expected-cwd>
+Codex 内部 shell は Herdr control command に限り、project command は `herdr pane run` で上記 pane に送り、出力もその pane から確認してください。指定の shell pane と所属 tab の ID と ai- label を照合してから、`pane read` などで状態を確認してください。シェルがコマンド入力を待っていると確認できたら hostname と pwd を実行し、指定された接続先と cwd に合うか照合してください。入力可能と確認できない場合、接続先や cwd が不明または不一致の場合、認証や秘密情報の要求がある場合は、入力を保留して報告してください。秘密情報を ai- pane に入力してはいけません。
+実際に確認した hostname と cwd、その照合結果や未確認事項を報告し、実作業の指示を待ってください。
 ```
 
-この初回 prompt は shell routing の運用指示であり、Codex の内部 shell を技術的に無効化するものではない。追加制限が必要なら Codex 側の tool / permission 設定を別途確認する。既存 Codex を再利用するときも、shell pane や接続先を変更した場合、または初回 routing 指示を確認できない場合は、作業 prompt の前に初期指示を送り直す。
+この初回 prompt は shell routing の運用指示であり、Codex の内部 shell を技術的に無効化するものではない。追加制限が必要なら Codex 側の tool / permission 設定を別途確認する。既存 Codex の shell pane や接続先を変更した場合、または初回 routing 指示を確認できない場合は、既存 agent の出力と状態を確認する。承認や回答を待っていれば [承認と人への引き継ぎ](#3-承認と人への引き継ぎ) に従う。agent が指示待ちになったら、同じ手順で shell pane を確認し、作業 prompt の前に初期指示を送り直す。
 
 ## 必須の対象制限
 
@@ -125,9 +145,13 @@ local 作業で Herdr pane を使う具体的な理由がある場合と、SSH /
 1. 選択した Herdr pattern に対応する shell pane を使う。通常の local 作業で local Herdr pane を選ばない場合、この節の準備と routing は不要です。local Herdr shell pattern と SSH remote shell pattern を一つの作業中に曖昧に混在させません。
 2. 作業 shell pane の label と所属 tab がともに `ai-` で始まることを確認する。pane は担当 Codex の tab に属し、選んだ pattern の命名規則に合わせる。local shell pattern では `ai-local-<name>-shell<M>` とする。既存の非 `ai-` pane を rename して対象に取り込まない。
 3. 選択した pattern の Herdr server に同じ作業の適切な workspace / pane がなければ、既存 ai workspace に task tab を作るか、新規 workspace を作る。direct shell pattern は root pane を shell として使い、agent pattern は root Codex pane と shell pane を用意する。作成応答の ID ですぐ `ai-` label を付け、作成時に `--no-focus` を指定できる場合は現在の focus を保つ。hostname 未検証の新規 remote pane は `ai-remote-bootstrap-<name>` とし、接続先 / cwd 照合後に pattern の最終名へ rename する。既存の非 `ai-` pane は操作・rename しない。
-4. Codex agent を起動する pattern では、作業依頼より先に初回 routing prompt で pattern、shell pane ID、許可する host、host / cwd の確認方法を指定する。直接 shell pattern では agent prompt を送らず、同じ確認を local Codex が行う。Codex 内部 shell では Herdr control command だけを実行する。
-5. `hostname` と `pwd` などの非変更 command を pane 経由で実行し、pattern で指定した machine / host と cwd を照合する。SSH の接続先が未確認なら、指示された SSH 接続だけを行い、最初に `hostname` を照合する。一致した場合に限り、指定された remote cwd へ移動して `pwd` を照合する。一致しない、または接続状態が特定できない場合は作業を止める。
-6. local Herdr pane を選んだ場合、または SSH remote-shell の場合は、local Herdr の `herdr pane run <shell-pane-id> "<command>"` で割り当てた shell pane に project command を送り、`pane wait-output` / `pane read` で結果を確認します。local Herdr command に `--machine` は付けません。通常の local 作業は Codex の shell で実行します。
+4. 既存の shell pane を使う場合は、初回 prompt や確認コマンドを送る前に [入力前の状態確認](#既存の-shell-pane-への入力前に状態を確認する) を行う。
+5. Codex agent を起動する pattern では [初回 prompt](#初回-prompt) で host / cwd の照合を指示し、結果を待つ。直接 shell pattern では local Codex が `hostname` と `pwd` などの非変更 command を pane 経由で実行し、pattern で指定した machine / host と cwd を照合する。SSH の接続先が未確認なら、指示された SSH 接続だけを行い、最初に `hostname` を照合する。一致した場合に限り、指定された remote cwd へ移動して `pwd` を照合する。一致しない、または接続状態が特定できない場合は作業を止める。
+6. 中断した作業では [再開時の照合](#再開時の照合) を済ませてから残りの project command を送る。local Herdr pane と SSH remote-shell では、local Herdr の `herdr pane run <shell-pane-id> "<command>"` で割り当てた shell pane に送り、`pane wait-output` / `pane read` で結果を確認する。local Herdr command に `--machine` は付けない。通常の local 作業は Codex の shell で実行する。
+
+### 既存の shell pane への入力前に状態を確認する
+
+対象制限を満たす shell pane を再利用するときは、確認コマンドを含む入力を送る前に、`pane read` などの読み取り操作で現在の状態を確認する。シェルがコマンド入力を待っていると確認できた pane に送る。実行中や入力先が不明の場合は状態の観察を続けるか、必要に応じて同じ経路の別の入力可能な作業用 pane を使う。
 
 ### 選択した local / SSH pattern の手順
 
@@ -174,6 +198,7 @@ sudo などの command は送る前に利用者へ目的と影響を示して許
 
 - SSH 接続・認証・host 照合の失敗は上記の SSH remote shell 手順に従い、状況を報告してユーザーの判断を待つ。その他の Herdr remote mutation は失敗や timeout 後も未適用と決めつけず、現在状態を確認してから再試行を判断する。
 - agent が `unknown`、blocked の理由が不明、shell の実行結果が読めない場合は成功扱いにせず、状況を報告して止める。
+- 結果を確認できないまま中断・引き継ぎする場合は、更新できる [既存のタスク記録](#中断引き継ぎ時のタスク記録) に未確認の操作と照合先を残す。
 - machine authentication が必要なら利用者へ引き継ぐ。利用者の代わりに SSH 認証を完了したり、remote server を更新・再起動したりしない。
 - 対象が意図しない machine / workspace / tab に解決された場合は直ちに停止し、別 target に再送しない。
 - workflow 完了後の pane / workspace の close、server stop、agent 終了は利用者から明示された場合だけ行う。

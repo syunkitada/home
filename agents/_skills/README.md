@@ -15,7 +15,7 @@
 | [`verification/`](./verification/README.md) | 完了前に要件、検証結果、差分を確認する skill |
 | [`review/`](./review/README.md) | コード・設定・文書の変更や成果物を、仕様と根拠に基づいて評価する skill。必要に応じてセキュリティも確認する |
 | [`git-workflow/`](./git-workflow/README.md) | ブランチ、コミット、PR、競合解消などの Git 操作を安全に進める skill |
-| [`herdr-workflow/`](./herdr-workflow/README.md) | SSH / remote 作業と、必要な場合の local Herdr pane を扱う skill |
+| [`herdr-workflow/`](./herdr-workflow/README.md) | SSH / remote 作業、必要な場合の local Herdr pane、中断後の再開を扱う skill |
 | [`prose-writing/`](./prose-writing/README.md) | MarkdownやMermaid図、技術・プロダクト説明、障害速報・事後報告、チケット、Wiki、Slackなど、人が読む文章を多言語で作成・編集する skill |
 | [`session-retrospective/`](./session-retrospective/README.md) | セッションを振り返り、skill・設定・文書・ツール利用の改善候補を提案する skill |
 
@@ -38,5 +38,9 @@
 ## 開発ライフサイクル
 
 通常は、要件や設計の前提を深掘りする必要がある場合に `grilling` を使い、その後 `task-planning` で計画を整理し、`implementation` で変更します。ファイルや保存成果物を作成・更新する作業のタスク状態と再開点は `task-context` で管理します。単純な作業や仕様確定済みの作業では `grilling` を省略します。`implementation` はコード、設定、ドキュメントに加え、構成変更に伴う README、目次やファイル一覧などの構成説明、相対リンクの同期も扱います。挙動変更では `tdd`、完了前には `verification`、差分や成果物を評価する依頼には `review` を使います。コミット、PR、競合解消などの Git 操作は `git-workflow` に分けます。
+
+`grilling` は成果物の作成・更新を伴う場合に、質問から合意までをタスク記録に残します。`implementation` と `tdd` は最初のファイル変更前に、`task-planning` と `prose-writing` は文書を保存する場合に、`task-context` の手順を適用します。`review` と `verification` は既存の対象作業の記録に結果を残します。`session-retrospective` は振り返りに、`git-workflow` はコミットやPRの文面作成に既存の記録を参照します。 [他のスキルと組み合わせる](./task-context/README.md#他のスキルと組み合わせる)
+
+`herdr-workflow` は中断や引き継ぎ後の再開に役立つ場合に、既存の `context.md` を使います。
 
 外部資料を根拠にした API 調査や知識整理が増えた場合は、`research` または `source-research` を追加候補とします。実装の責務と重複する `planning-and-task-breakdown`、`incremental-implementation`、`verification-before-completion` は既存 skill に統合します。一般的なデバッグ手順は独立 skill とせず、エージェントの判断で進めます。

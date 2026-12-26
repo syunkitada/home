@@ -15,6 +15,8 @@
 $implementation docs/spec.md の要件に従って実装してください。既存のテストを更新し、検証結果も報告してください。
 ~~~
 
+最初のファイル変更前に、セッションのタスク記録を用意します。 [task-context](../task-context/README.md)
+
 コミットやPR作成は含めません。必要な場合は別途 `git-workflow` を使います。
 
 ## 維持・改善
