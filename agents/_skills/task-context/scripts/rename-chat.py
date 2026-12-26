@@ -100,7 +100,7 @@ def parent_task_folder(path, *, explicit_parent=False):
                     raise ValueError("the parent task folder must contain task.md and context.md")
                 return parent
         if not dated_parent:
-            return folder
+            return parent
         raise ValueError("ambiguous task folder; pass the parent path with --parent-folder")
 
     if not is_task_folder(parent):

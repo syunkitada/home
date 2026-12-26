@@ -20,7 +20,9 @@ class ParentTaskFolderTest(unittest.TestCase):
             for filename in ("task.md", "context.md"):
                 (folder / filename).touch()
 
-    def test_dated_parent_in_project_with_task_files(self):
+    def test_dated_parent_in_default_task_root_without_task_record(self):
+        for filename in ("task.md", "context.md"):
+            (self.project / filename).unlink()
         self.assertEqual(parent_task_folder(self.parent), self.parent)
 
     def test_child_resolves_to_parent_with_suffix(self):
@@ -43,6 +45,13 @@ class ParentTaskFolderTest(unittest.TestCase):
         (parent / "task.md").write_text(
             f"## TODO\n\n- [x] Work ([detail](_tasks/{child.name}/task.md))\n"
         )
+        self.assertEqual(parent_task_folder(child), parent)
+
+    def test_date_shaped_child_under_custom_parent_without_todo_link(self):
+        parent = self.parent.rename(self.project / "custom-task")
+        child = parent / "_tasks" / "01_child"
+        child = child.rename(child.with_name("20261226_child"))
+        (parent / "task.md").write_text("## TODO\n\n- [ ] Another task\n")
         self.assertEqual(parent_task_folder(child), parent)
 
     def test_child_with_incomplete_parent_record_is_rejected(self):
