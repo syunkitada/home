@@ -8,8 +8,8 @@
 | --- | --- |
 | [`AGENTS.md`](./AGENTS.md) | 配下の skill に共通する文書構成、参考資料、構成変更の管理ルール |
 | [`grilling/`](./grilling/README.md) | 計画、設計、意思決定を質問ラウンドで掘り下げ、実装前の共通理解を作る skill |
-| [`task-planning/`](./task-planning/README.md) | 要件を作業計画、受け入れ条件、検証方法へ整理する skill |
-| [`task-context/`](./task-context/README.md) | タスク単位の状態とAI用コンテキストを保存し、Codexスレッドと親フォルダを対応づけて中断後の再開を助ける skill |
+| [`task-planning/`](./task-planning/README.md) | すべての実装前に計画し、作業を受け入れ条件と検証方法へ整理する skill |
+| [`task-context/`](./task-context/README.md) | 実装開始前にタスク記録を開始・再開し、task-planning を必ず経由して作業状態と再開情報を保持する skill |
 | [`implementation/`](./implementation/README.md) | 仕様に基づいてコード、設定、ドキュメントを変更する skill |
 | [`tdd/`](./tdd/README.md) | 挙動変更やバグ修正をテスト駆動で進める skill |
 | [`verification/`](./verification/README.md) | 完了前に要件、検証結果、差分を確認する skill |
@@ -37,9 +37,9 @@
 
 ## 開発ライフサイクル
 
-通常は、要件や設計の前提を深掘りする必要がある場合に `grilling` を使い、その後 `task-planning` で計画を整理し、`implementation` で変更します。ファイルや保存成果物を作成・更新する作業のタスク状態と再開点は `task-context` で管理します。単純な作業や仕様確定済みの作業では `grilling` を省略します。`implementation` はコード、設定、ドキュメントに加え、構成変更に伴う README、目次やファイル一覧などの構成説明、相対リンクの同期も扱います。挙動変更では `tdd`、完了前には `verification`、差分や成果物を評価する依頼には `review` を使います。コミット、PR、競合解消などの Git 操作は `git-workflow` に分けます。
+ファイルや保存成果物の作成・更新・移動・削除を伴う実装依頼では、作業開始時に `task-context` の記録を開始・再開し、規模や要件の明確さにかかわらず `task-planning` で計画してから成果物に応じた作業スキルへ進みます。コード、設定、構成説明、目次、Index、相対リンクの変更は `implementation`、人向け文書の本文をファイルに作成・編集する場合は `prose-writing` で扱います。小さな作業では計画を短くします。`grilling` は設計の前提をユーザーと掘り下げる場合に使います。挙動変更では計画後に `tdd`、完了前には `verification`、差分や成果物を評価する依頼には `review` を使います。コミット、PR、競合解消などの Git 操作は `git-workflow` に分けます。
 
-`grilling` は成果物の作成・更新を伴う場合に、質問から合意までをタスク記録に残します。`implementation` と `tdd` は最初のファイル変更前に、`task-planning` と `prose-writing` は文書を保存する場合に、`task-context` の手順を適用します。`review` と `verification` は既存の対象作業の記録に結果を残します。`session-retrospective` は振り返りに、`git-workflow` はコミットやPRの文面作成に既存の記録を参照します。 [他のスキルと組み合わせる](./task-context/README.md#他のスキルと組み合わせる)
+`grilling` は成果物の作成・更新を伴う場合に、質問から合意までをタスク記録に残します。計画だけを会話で提示する依頼では新しい記録を作りません。すべての実装作業では、`task-context` で記録を開始・再開してから `task-planning` を適用し、その後に成果物を扱うスキルへ引き渡します。`review` と `verification` は既存の対象作業の記録に結果を残します。`session-retrospective` は振り返りに、`git-workflow` はコミットやPRの文面作成に既存の記録を参照します。 [他のスキルと組み合わせる](./task-context/README.md#他のスキルと組み合わせる)
 
 `herdr-workflow` は中断や引き継ぎ後の再開に役立つ場合に、既存の `context.md` を使います。
 

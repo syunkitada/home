@@ -16,7 +16,7 @@
 
 ## TDDの契約
 
-- テストや実装の最初のファイル変更前にタスク記録を用意し、同じ作業の記録があれば引き継ぐ。 [task-context](../task-context/SKILL.md)
+- 実装依頼は規模や明確さにかかわらず task-context で記録を開始・再開し、task-planning で計画してから TDD を実行する。小さな作業は短い計画にする。
 - 実装前に、変更または維持する利用者向け挙動を観測可能なテストシナリオへ変換する。
 - 挙動変更のREDでは、最小のテストが期待する理由で失敗することを確認する。バグ修正では、修正前のコードで不具合を再現する。
 - 挙動維持リファクタリングでは、変更前に関連テストを実行して基準を記録し、変更後の結果と比較する。維持する契約にテストがない場合は、可能なら現行実装で通る既存挙動を記録するテストを追加する。変更前からある失敗は変更後に新たに発生した失敗と区別し、リファクタリングだけの変更にREDを強制しない。
@@ -56,7 +56,7 @@
 | [リポジトリガイドライン](../../../AGENTS.md) | READMEの役割、相対リンク、構成変更時の同期 | TDD skill自身のREADMEとIndexを構成変更時に同期する |
 | [skill directory guidelines](../AGENTS.md) | README、SKILL、SPECの役割と参考資料の管理 | 実行手順をSKILL、契約と出典をSPECへ分離する |
 | [implementation/SKILL.md](../implementation/SKILL.md) | 挙動変更でTDDを使う判断、実装との責務分離 | TDDは挙動を固定する工程、実装全体はimplementationへ分ける |
-| [task-planning/SKILL.md](../task-planning/SKILL.md) | 要件、受け入れ条件、検証方法の計画 | 計画だけの依頼とTDD実行を分離する |
+| [task-planning/SKILL.md](../task-planning/SKILL.md) | 実装依頼の事前計画、受け入れ条件、検証方法 | 計画だけの依頼とTDD実行を分け、すべての実装依頼でTDD前に計画する |
 | [verification/SKILL.md](../verification/SKILL.md) | 狭い検証から全体検証へ広げ、結果と未確認事項を報告する方針 | TDDの最終検証と未確認経路の報告へ反映する |
 | [git-workflow/SKILL.md](../git-workflow/SKILL.md) | commit、push、PRなどの明示依頼と安全な扱い | TDDの完了とGit操作を分離する |
 

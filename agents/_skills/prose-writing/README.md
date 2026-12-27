@@ -4,7 +4,7 @@
 
 実行入口は [SKILL.md](./SKILL.md)、設計根拠と保守契約は [SPEC.md](./SPEC.md) です。
 
-文書をファイルとして作成・更新する場合は、最初のファイル変更前にタスク記録を用意します。 [task-context](../task-context/README.md)
+文書をファイルとして作成・更新する依頼は、規模や要件の明確さにかかわらず task-context で記録を開始・再開し、task-planning で計画してから prose-writing で編集します。小さな作業では計画を短くします。会話上で文章を作るだけの場合は計画を作りません。 [task-context](../task-context/README.md) · [task-planning](../task-planning/README.md)
 
 ## Index
 
