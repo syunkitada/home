@@ -73,10 +73,10 @@ trust_level = "trusted"
 [projects."/home/owner/home_ex"]
 trust_level = "trusted"
 
-[projects."/home/owner/mylabo"]
+[projects."/home/owner/workspaces/mylabo"]
 trust_level = "trusted"
 
-[projects."/home/owner/myinvest"]
+[projects."/home/owner/workspaces/myinvest"]
 trust_level = "trusted"
 
 [projects."/mnt/c/Users/syunk/Desktop/github/autohotkey"]
@@ -91,11 +91,18 @@ trust_level = "trusted"
 [projects."/mnt/c/users/syunk/desktop/github/mykeymap"]
 trust_level = "trusted"
 
-[projects."/home/owner/myinvest3"]
+[projects."/home/owner/workspaces/myinvest3"]
+trust_level = "trusted"
+
+[projects."/home/owner/workspaces/myinvest2"]
+trust_level = "trusted"
+
+[projects."/home/owner/workspaces/myinvest4"]
 trust_level = "trusted"
 
 [tui]
 screen_reader_detection_done = true
+recap_2026_seen = true
 
 [tui.model_availability_nux]
 gpt-6-astra = 4
