@@ -56,7 +56,7 @@
 
 ### 評価は小さな手動ケースで行う
 
-評価は runtime routing に含めず、代表的な明示依頼、候補なし、指定ログ、ツール要望、一時的な好みを確認する Markdown ケースで行います。出力に現れる根拠、分類、提案のみの境界、安全な読み取りを観測し、外部 evaluator や永続ログを追加しません。ケースは [evals/README.md](./evals/README.md) にあります。
+評価は runtime routing に含めず、代表的な明示依頼、候補なし、指定ログ、ツール要望、一時的な好みを確認する Markdown ケースで行います。出力に現れる根拠、分類、提案のみの境界、安全な読み取りを観測し、外部 evaluator や永続ログを追加しません。ケースと索引は [evals/README.md](./evals/README.md) にあります。
 
 ## 参考資料と採用内容
 
@@ -83,5 +83,5 @@
 - 改善候補の分類を増減する場合は、対象範囲と重複する既存skillの責務を確認する。
 - 誤検出、見逃し、根拠不足、過剰な提案が実際に見つかった場合は、発生条件と対応方針をこのSPECへ追記する。
 - 過去ログの読み取り規則を変更する場合は、[references/session-evidence.md](./references/session-evidence.md) と手動評価ケースを同期する。
-- 評価ケースを追加・変更する場合は、[evals/README.md](./evals/README.md) と README の Index を同期する。
+- 評価ケースを追加・変更する場合は、[evals/README.md](./evals/README.md) と [README.md](./README.md) の Index を同期する。
 - 外部資料を追加・更新する場合は、取得元、参照リビジョン、参照箇所、採用内容を記録し、必要な調査ノートを `agents/_scrapes/_repo_notes/` に追加する。既存の `mygit` 登録を再利用し、新しい登録や lock 更新は必要性と差分を確認してから行う。

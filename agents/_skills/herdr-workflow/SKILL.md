@@ -1,6 +1,6 @@
 ---
 name: herdr-workflow
-description: Use Herdr for SSH and remote machine shell work, or when a local Herdr pane is requested or useful for a persistent, visible, or interactive process. Ordinary local shell work can use Codex's shell directly.
+description: SSH・remote machine 上の shell 作業や、長時間プロセスの維持・可視化・対話操作のため local Herdr pane を使う作業で、適切な実行経路と手順を選ぶ。通常の local 作業では Codex の shell を使う。
 ---
 
 # Herdr workflow
