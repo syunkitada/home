@@ -9,7 +9,7 @@
 | [`AGENTS.md`](./AGENTS.md) | 配下の skill に共通する文書構成、参考資料、構成変更の管理ルール |
 | [`grilling/`](./grilling/README.md) | 計画、設計、意思決定を質問ラウンドで掘り下げ、実装前の共通理解を作る skill |
 | [`task-planning/`](./task-planning/README.md) | 要件を作業計画、受け入れ条件、検証方法へ整理する skill |
-| [`task-context/`](./task-context/README.md) | タスク単位の状態とAI用コンテキストを保存し、中断後に現状を照合して再開する skill |
+| [`task-context/`](./task-context/README.md) | タスク単位の状態とAI用コンテキストを保存し、Codexスレッドと親フォルダを対応づけて中断後の再開を助ける skill |
 | [`implementation/`](./implementation/README.md) | 仕様に基づいてコード、設定、ドキュメントを変更する skill |
 | [`tdd/`](./tdd/README.md) | 挙動変更やバグ修正をテスト駆動で進める skill |
 | [`verification/`](./verification/README.md) | 完了前に要件、検証結果、差分を確認する skill |
