@@ -45,6 +45,9 @@ approval_mode = "approve"
 [mcp_servers.mybox-browser.tools.browser_click]
 approval_mode = "approve"
 
+[mcp_servers.myjira]
+url = "http://127.0.0.1:8788/mcp"
+
 [[hooks.Stop]]
 
 [[hooks.Stop.hooks]]
@@ -113,3 +116,10 @@ gpt-6-astra = 4
 
 [features]
 hooks = true
+
+[mcp_servers.myconfluence]
+url = "http://127.0.0.1:8789/mcp"
+
+[mcp_servers.myslack]
+url = "http://127.0.0.1:8787/mcp?user_id=UALICE"
+http_headers = { Authorization = "Bearer xoxb-alice-local" }
