@@ -106,6 +106,9 @@ trust_level = "trusted"
 [projects."/home/owner/workspaces/myaitoolbox"]
 trust_level = "trusted"
 
+[projects."/home/owner/workspaces"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 recap_2026_seen = true
