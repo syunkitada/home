@@ -37,3 +37,9 @@ repositories:
     revision: main
   - url: https://github.com/leanderpaul/ai-skills.git
     revision: main
+  - url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+    revision: main
+  - url: https://github.com/oil-oil/oil-ui.git
+    revision: main
+  - url: https://github.com/superdesigndev/superdesign-skill.git
+    revision: main

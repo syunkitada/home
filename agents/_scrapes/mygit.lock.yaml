@@ -94,3 +94,18 @@ repositories:
   revision: main
   path: _repos/leanderpaul_ai-skills
   commit: 4dfa1cd5e3b084dea997cecfc8ccfd6938c84c13
+- name: nextlevelbuilder_ui-ux-pro-max-skill
+  url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+  revision: main
+  path: _repos/nextlevelbuilder_ui-ux-pro-max-skill
+  commit: c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6
+- name: oil-oil_oil-ui
+  url: https://github.com/oil-oil/oil-ui.git
+  revision: main
+  path: _repos/oil-oil_oil-ui
+  commit: 38950fa93346c9f60abde8e774b3a67da6fb3332
+- name: superdesigndev_superdesign-skill
+  url: https://github.com/superdesigndev/superdesign-skill.git
+  revision: main
+  path: _repos/superdesigndev_superdesign-skill
+  commit: f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b

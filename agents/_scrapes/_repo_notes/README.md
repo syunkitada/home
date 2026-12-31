@@ -27,5 +27,8 @@
 | [`lwp659_codex-memory-skill/`](./lwp659_codex-memory-skill/README.md) | タスクの現在地と次の一手を残す引き継ぎ記録の調査ノート |
 | [`srmdn_agent-skills/`](./srmdn_agent-skills/README.md) | 保存済みの引き継ぎ記録を成果物の現状と照合する手順の調査ノート |
 | [`leanderpaul_ai-skills/`](./leanderpaul_ai-skills/README.md) | 計画と実行中の状態を分けて保存する手順の調査ノート |
+| [`nextlevelbuilder_ui-ux-pro-max-skill/`](./nextlevelbuilder_ui-ux-pro-max-skill/README.md) | UI/UX 設計 skill の構成、検索データ、生成エンジン、配布 CLI の調査ノート |
+| [`oil-oil_oil-ui/`](./oil-oil_oil-ui/README.md) | Oil UI の依頼別ワークフロー、方向比較、視覚レビューと動作要件の調査ノート |
+| [`superdesigndev_superdesign-skill/`](./superdesigndev_superdesign-skill/README.md) | Superdesign の既存コードベース分析、設計コンテキスト、継続利用の調査ノート |
 
 各レポジトリのディレクトリには `README.md` を置き、直接の子ファイルとその役割を記載します。ノートの追加・更新時は、調査日と対象コミットを必ず更新してください。

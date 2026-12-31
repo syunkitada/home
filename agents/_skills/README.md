@@ -10,6 +10,7 @@
 | [`grilling/`](./grilling/README.md) | 計画、設計、意思決定を質問ラウンドで掘り下げ、実装前の共通理解を作る skill |
 | [`task-planning/`](./task-planning/README.md) | すべての実装前に計画し、作業を受け入れ条件と検証方法へ整理する skill |
 | [`task-context/`](./task-context/README.md) | 実装開始前にタスク記録を開始・再開し、task-planning を必ず経由して作業状態と再開情報を保持する skill |
+| [`ui-ux-design/`](./ui-ux-design/README.md) | UI/UX の検索可能な設計ガイドとデザイン計画・自己批評の手順を提供する skill |
 | [`implementation/`](./implementation/README.md) | 仕様に基づいてコード、設定、ドキュメントを変更する skill |
 | [`tdd/`](./tdd/README.md) | 挙動変更やバグ修正をテスト駆動で進める skill |
 | [`verification/`](./verification/README.md) | 完了前に要件、検証結果、差分を確認する skill |
