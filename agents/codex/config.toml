@@ -56,6 +56,13 @@ command = "bash \"${CODEX_HOME:-$HOME/.codex}/hooks/notify_myntfy.sh\""
 statusMessage = "Sending Codex completion notification"
 async = true
 
+[[hooks.PostModelRequest]]
+
+[[hooks.PostModelRequest.hooks]]
+type = "command"
+command = "mycodex-token-collector"
+timeout = 10
+
 [hooks.state]
 
 [hooks.state."/home/owner/.codex/config.toml:stop:0:0"]
@@ -63,6 +70,9 @@ trusted_hash = "sha256:22a075696f94d83f89871c99cdba75cf00ba7ac50c6abc860a618a299
 
 [hooks.state."/home/owner/.codex/hooks.json:session_start:0:0"]
 trusted_hash = "sha256:a2e23616cb2979b309814848bb5d1947ec25d682a1c4954784ce9b8bfd733634"
+
+[hooks.state."/home/owner/.codex/config.toml:post_model_request:0:0"]
+trusted_hash = "sha256:4a96e74399e729bb0ea43508b931bc2200ac435cc7290227ff1793ebff1dfb8b"
 
 [projects."/home/owner/myaitoolbox"]
 trust_level = "trusted"
