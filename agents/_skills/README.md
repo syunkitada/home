@@ -15,6 +15,7 @@
 | [`tdd/`](./tdd/README.md) | 挙動変更やバグ修正をテスト駆動で進める skill |
 | [`verification/`](./verification/README.md) | 完了前に要件、検証結果、差分を確認する skill |
 | [`review/`](./review/README.md) | コード・設定・文書の変更や成果物を、仕様と根拠に基づいて評価する skill。必要に応じてセキュリティも確認する |
+| [`review-cadence.md`](./review-cadence.md) | 全 skill の定期見直し周期、優先対象、確認記録を管理する台帳 |
 | [`git-workflow/`](./git-workflow/README.md) | ブランチ、コミット、PR、競合解消などの Git 操作を安全に進める skill |
 | [`herdr-workflow/`](./herdr-workflow/README.md) | SSH / remote 作業、必要な場合の local Herdr pane、中断後の再開を扱う skill |
 | [`prose-writing/`](./prose-writing/README.md) | MarkdownやMermaid図、技術・プロダクト説明、障害速報・事後報告、チケット、Wiki、Slackなど、人が読む文章を多言語で作成・編集する skill |
@@ -35,6 +36,8 @@
 `$code-review` と `$security-review` の呼び出しは `$review` に移行してください。セキュリティに絞るときは `$review この認証変更をセキュリティレビューしてください` のように観点を指定します。
 
 各直下ディレクトリには `SKILL.md` が必要です。参考として取得した外部スキルは [`../_scrapes/`](../_scrapes/README.md) に分離し、ここへ自動配置しません。
+
+全 skill は定期的に見直します。古さは利用停止条件ではなく、見直しの優先度を上げる信号です。周期と記録は [`review-cadence.md`](./review-cadence.md) を参照してください。
 
 ## 開発ライフサイクル
 

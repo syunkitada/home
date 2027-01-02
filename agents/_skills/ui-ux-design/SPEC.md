@@ -21,11 +21,16 @@ UI/UX の設計、実装、レビューに、上流のローカル検索デー�
 
 - ローカル `SKILL.md` は上流 skill の適用条件、検索手順、制約を保って日本語に翻訳し、題材に沿うデザイン計画・自己批評・画面文言の指針を追加します。CLI フラグ、ファイルパス、domain / stack 名などの識別子は変更しません。
 - ローカルの skill 名は `ui-ux-design` です。上流の識別子は出典としてのみ記録します。Anthropic、Oil UI、Superdesign の素材は出典を明記して一部の指針を改変採用したもので、各上流の公式 skill を名乗るものではありません。
-- `data/` と上流由来の `references/` は Next Level Builder の固定コミットから内容を変更せずコピーします。`references/` 内の資料は上流の言語のままです。`scripts/` は同コミットを基に、ローカル名称の表記と、単独 skill 配置に含まれない上流リポジトリや補助スクリプトを前提にする保守テストの skip 条件を調整しています。さらに `design_system.py` には、プロジェクトごとの保存をプロセス間ロックで直列化し、`--force` なしの既存 master / token を保護して部分更新を避けるローカル対策があります。保存中に外部 writer と競合して token を保存できない場合は `partial` として警告します。これらのローカル差分と関連テストは、上流同期時にコピー元との差分を確認して維持します。Oil UI と Superdesign からは手順の考え方だけを改変して採用し、各上流の実行スクリプトや canvas / draft 管理を実行時依存として持ち込みません。
+- `data/` と上流由来の `references/` は Next Level Builder の固定コミットを基礎にします。内容を補正する場合は、下の「ローカルデータ補正」に対象、根拠、実行時の影響を記録します。`references/` 内の資料は上流の言語のままです。`scripts/` は同コミットを基に、ローカル名称の表記と、単独 skill 配置に含まれない上流リポジトリや補助スクリプトを前提にする保守テストの skip 条件を調整しています。さらに `design_system.py` には、プロジェクトごとの保存をプロセス間ロックで直列化し、`--force` なしの既存 master / token を保護して部分更新を避けるローカル対策があります。保存中に外部 writer と競合して token を保存できない場合は `partial` として警告します。これらのローカル差分と関連テストは、上流同期時にコピー元との差分を確認して維持します。Oil UI と Superdesign からは手順の考え方だけを改変して採用し、各上流の実行スクリプトや canvas / draft 管理を実行時依存として持ち込みません。
 - `README.md` と各ディレクトリ内の `README.md` は、このリポジトリの構成説明として追加しています。実行内容には含まれません。
 - 上流ファイルを更新するときは、`agents/_scrapes/mygit.lock.yaml` の固定コミットと差分を確認し、コピー元とコピー先の内容を照合してから更新します。
 - 配布経路は `./agents/setup.sh skills` によるローカル共通 skill のシンボリックリンクです。上流 CLI は使いません。
 - Python スクリプトは Python 3 の標準ライブラリで実行できる構成です。データファイルは `scripts/` から相対参照されます。
+
+## ローカルデータ補正
+
+- 2027-01-02: `data/products.csv` と `data/ui-reasoning.csv` の `Telemedicine Platform` で、スタイル優先順を `Neumorphism + Accessible & Ethical` から `Accessible & Ethical + Neumorphism` に変更しました。`design_system.py` は有効なスタイル参照のうち最初のものを選び、変更前の生成結果は `neumorphism` でした。`styles.csv` は Neumorphism を critical accessibility が必要な用途に推奨せず、高いアクセシビリティリスクを記録しています。一方 Accessible & Ethical は healthcare を対象に含みます。このローカル順序にすると、生成結果の主スタイルは Accessible & Ethical になります。
+- 上流の固定コミットと `agents/_scrapes/` の内容は変更していません。上流同期時はこのローカル補正を再確認し、根拠がなくなった場合のみ差分を解消します。
 
 ## ライセンス
 
